@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# B2B Corporate Renewal Sites
 
-## Getting Started
+Web制作サービスの親サイトと、10社の独立した企業サイトプレビューを1つのNext.jsプロジェクトで管理します。企業サイトは相互リンクせず、`noindex,nofollow` と `robots.txt` の両方で検索対象外にしています。公開sitemapには親サイトだけを含めます。
 
-First, run the development server:
+## セットアップ
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+開発環境は `http://localhost:3000` で確認できます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Vercelへのデプロイ
 
-## Learn More
+1. このリポジトリをVercelへImportします。
+2. Framework PresetはNext.js、Build Commandは`npm run build`を使用します。
+3. 本番URLを環境変数`NEXT_PUBLIC_SITE_URL`へ設定します。
+4. デプロイ後に`/robots.txt`と各`/renewal/**`のrobots metadataを確認します。
 
-To learn more about Next.js, take a look at the following resources:
+## ディレクトリ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+src/app/                       App Router、親サイト、robots、sitemap
+src/app/renewal/[company]/     企業別HOME・サブページ
+src/components/                共通の低レベルUI
+src/data/companies/            企業別の検証済み事実と出典metadata
+research/                      企業別の調査ログ
+DESIGN_SYSTEM.md               デザイン原則とトークン
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 企業URLとサブページ
 
-## Deploy on Vercel
+- `/renewal/kit/` — technology / capability / company / contact
+- `/renewal/kura-enterprise/` — business / real-estate / company / contact
+- `/renewal/mitsuwa-denki/` — service / company / contact
+- `/renewal/nihon-denji/` — products / technology / company / contact
+- `/renewal/haneda-spring/` — products / company / contact
+- `/renewal/ohtsuka/` — capability / products / equipment / company / contact
+- `/renewal/jouryoku/` — business / works / maintenance / company / contact
+- `/renewal/art-kensetsu/` — service / company / contact
+- `/renewal/okano-keikogyo/` — process / equipment / company / contact
+- `/renewal/suzuki-living/` — service / company / contact
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`/renewal`自体には一覧ページを置かず、各企業のURLを知っている場合だけアクセスできる構造です。
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 新しい企業を追加する方法
+
+1. `research/{slug}.md`を作成し、公式情報と意図的に省いた事実を記録します。
+2. `src/data/companies/{company}.ts`へ会社名、ナビ、確認済み事実、出典metadataを追加します。
+3. `src/app/renewal/[company]/[[...section]]/page.tsx`へ、その企業専用のHOMEと必要なサブページを追加します。
+4. 既存企業へのリンクが混入していないか、モバイル幅、metadata、404を確認します。
+5. `npm run lint`と`npm run build`を実行します。
+
+## researchファイルの更新
+
+公式サイトを再確認した日付、参照ページ、検証済み事実、画像、見つかったページ、検証できず省いた情報を追記します。表側の企業データを変更するときは、同じ変更で`sourceUrl`、`sourcePage`、`retrievedAt`も更新してください。第三者情報は公式サイトへの到達補助にのみ使い、企業自身の主張として扱いません。

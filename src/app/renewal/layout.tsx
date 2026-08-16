@@ -1,0 +1,13 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
+  },
+};
+
+export default function RenewalLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return children;
+}

@@ -1,0 +1,39 @@
+import type { CorporateData } from "./types";
+
+export const jouryoku: CorporateData = {
+  slug: "jouryoku",
+  name: "常緑工業株式会社",
+  latin: "JORYOKU KOGYO",
+  industry: "造園・一般土木・緑地保全",
+  location: "茨城県常総市中妻町5192番地",
+  phone: "0297-22-7106",
+  fax: "0297-22-7417",
+  email: "info@jouryoku.jp",
+  heroEyebrow: "LANDSCAPE & ENVIRONMENT",
+  heroCopy: "人と地球にやさしい、\n修景づくり。",
+  description: "造園・土木工事から、緑地の維持管理まで。風景をつくり、育てます。",
+  accent: "#4f743e",
+  dark: "#1b281d",
+  motif: "green",
+  nav: [
+    { label: "HOME", href: "/renewal/jouryoku" },
+    { label: "BUSINESS", href: "/renewal/jouryoku/business" },
+    { label: "WORKS", href: "/renewal/jouryoku/works" },
+    { label: "MAINTENANCE", href: "/renewal/jouryoku/maintenance" },
+    { label: "COMPANY", href: "/renewal/jouryoku/company" },
+    { label: "CONTACT", href: "/renewal/jouryoku/contact" },
+  ],
+  facts: [
+    { label: "会社名", value: "常緑工業株式会社" },
+    { label: "創立", value: "昭和46年4月1日" },
+    { label: "資本金", value: "4,000万円" },
+    { label: "本社", value: "茨城県常総市中妻町5192番地" },
+    { label: "事業", value: "造園工事、一般土木工事、産業廃棄物収集運搬業" },
+  ],
+  sources: [
+    { sourceUrl: "https://www.jouryoku.jp/", sourcePage: "公式トップ", retrievedAt: "2026-08-16" },
+    { sourceUrl: "https://jouryoku.jp/?page_id=16", sourcePage: "事業内容", retrievedAt: "2026-08-16" },
+    { sourceUrl: "https://jouryoku.jp/?page_id=97", sourcePage: "工事施工例", retrievedAt: "2026-08-16" },
+  ],
+};
+

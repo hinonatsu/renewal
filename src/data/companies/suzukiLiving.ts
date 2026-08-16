@@ -1,0 +1,33 @@
+import type { CorporateData } from "./types";
+
+export const suzukiLiving: CorporateData = {
+  slug: "suzuki-living",
+  name: "株式会社スズキリヴィング",
+  latin: "SUZUKI LIVING",
+  industry: "不動産仲介・畳工事",
+  location: "茨城県常総市水海道淵頭町2949",
+  phone: "0297-23-1021",
+  fax: "0297-23-2603",
+  email: "livingts@pastel.ocn.ne.jp",
+  heroEyebrow: "PROPERTY & LIVING",
+  heroCopy: "住まいを、\n地域のそばで。",
+  description: "不動産仲介と畳工事を通じて、住まいに関わる相談を受け付けています。",
+  accent: "#9b7653",
+  dark: "#25231f",
+  motif: "living",
+  nav: [
+    { label: "HOME", href: "/renewal/suzuki-living" },
+    { label: "SERVICE", href: "/renewal/suzuki-living/service" },
+    { label: "COMPANY", href: "/renewal/suzuki-living/company" },
+    { label: "CONTACT", href: "/renewal/suzuki-living/contact" },
+  ],
+  facts: [
+    { label: "会社名", value: "株式会社スズキリヴィング" },
+    { label: "所在地", value: "茨城県常総市水海道淵頭町2949" },
+    { label: "事業", value: "不動産仲介・畳工事" },
+  ],
+  sources: [
+    { sourceUrl: "https://joso.or.jp/member-info/construction-info/", sourcePage: "常総市商工会 会員情報", retrievedAt: "2026-08-16" },
+  ],
+};
+
