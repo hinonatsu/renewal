@@ -125,6 +125,23 @@ export function OfficialImage({ src, alt, priority = false, fit = "cover", width
   );
 }
 
+export function ReimaginedVisual({ src, alt, caption, tags, priority = false }: { src: string; alt: string; caption: string; tags: string[]; priority?: boolean }) {
+  return (
+    <figure className="reimagined-visual reveal">
+      <Image src={src} alt={alt} fill sizes="(max-width: 760px) 100vw, 48vw" priority={priority} />
+      <div className="reimagined-visual__label" aria-hidden="true">
+        <span>OFFICIAL SUBJECT</span><b>REIMAGINED</b>
+      </div>
+      <figcaption>
+        <p>{caption}</p>
+        <ul aria-label="画像で表現した要素">
+          {tags.map((tag) => <li key={tag}>{tag}</li>)}
+        </ul>
+      </figcaption>
+    </figure>
+  );
+}
+
 export function TextLink({ href, label, sub }: { href: string; label: string; sub?: string }) {
   return (
     <Link className="text-link" href={href}>

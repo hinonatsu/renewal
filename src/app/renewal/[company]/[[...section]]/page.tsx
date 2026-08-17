@@ -15,6 +15,7 @@ import {
   IntroSection,
   LinkPanels,
   OfficialImage,
+  ReimaginedVisual,
   SectionHeading,
   companyProfileRows,
 } from "@/components/CorporateBlocks";
@@ -89,7 +90,7 @@ function renderHome(company: CorporateData) {
 
 function KitHome() {
   return <>
-    <CorporateHero company={kit} variant="split" note="WIRE / TERMINAL / TEST" />
+    <CorporateHero company={kit} variant="split" visual={<ReimaginedVisual src="/images/kit/hero-reimagined.webp" alt="コネクタと圧着端子を備えたワイヤーハーネスの提案ビジュアル" caption="公式サイトのハーネス図を、端子形状と加工品質まで伝わる製品ビジュアルへ再構成。" tags={["WIRE", "TERMINAL", "CRIMP", "TEST"]} priority />} />
     <IntroSection title="加工から検査までの工程" aside={<div className="metric-stack"><b>1988</b><span>ワイヤーハーネス加工・組立を開始</span><b>2025</b><span>公開設備情報の基準日</span></div>}>
       <p>つくば市を拠点に、ワイヤーハーネスの加工と組立を行っています。</p>
       <p>電線の供給・切断、被覆・芯線処理、端子圧着、はんだ、表示、導通・絶縁耐圧試験まで、工程ごとの設備を確認できます。</p>
@@ -117,7 +118,7 @@ function KitHome() {
 
 function KuraHome() {
   return <>
-    <CorporateHero company={kuraEnterprise} variant="architectural" note="CONSTRUCTION / PROPERTY / ELECTRICAL" />
+    <CorporateHero company={kuraEnterprise} variant="architectural" visual={<ReimaginedVisual src="/images/kura-enterprise/hero-reimagined.webp" alt="建築、不動産、電気設備の三事業を一体で表現した提案ビジュアル" caption="公式サイトの煉瓦調背景と三つの事業分類を、素材・図面・設備が同時に読める建築ビジュアルへ再編集。" tags={["CONSTRUCTION", "PROPERTY", "ELECTRICAL"]} priority />} />
     <IntroSection en="THREE BUSINESS FIELDS" title="三つの相談領域" aside={<IndustryVisual motif="grid" label="KURA ENTERPRISE" note="JOSO / IBARAKI" />}>
       <p>1970年に現在地で創業し、建築・土木、不動産、給排水・電気設備の事業を展開しています。</p>
       <p>工事内容と不動産相談を分け、目的に合う窓口へ直接進める構成です。</p>
@@ -161,7 +162,7 @@ function MitsuwaHome() {
 
 function NihonDenjiHome() {
   return <>
-    <CorporateHero company={nihonDenji} variant="product" note="DC SOLENOID / ELECTROMAGNET" />
+    <CorporateHero company={nihonDenji} variant="product" visual={<ReimaginedVisual src="/images/nihon-denji/hero-reimagined.webp" alt="複数形状のDCソレノイドを整然と配置した提案ビジュアル" caption="公式製品ページのソレノイド群を、形状・サイズ展開・精密感を比較しやすい製品写真へ再構成。" tags={["DC SOLENOID", "SERIES", "STROKE", "FORCE"]} priority />} />
     <IntroSection title="シリーズと仕様から選ぶ" aside={<div className="product-code"><b>NSC</b><b>NSN</b><b>NS</b><b>NSO</b></div>}>
       <p>DCソレノイド、エレクトロマグネットと関連する応用製品を取り扱っています。</p>
       <p>シリーズごとの型式と外形寸法を確認し、電圧、ストローク、吸引力などの条件から仕様検討へ進めます。</p>
@@ -219,7 +220,7 @@ function OhtsukaHome() {
 
 function JouryokuHome() {
   return <>
-    <CorporateHero company={jouryoku} variant="landscape" visual={<OfficialImage src="/images/jouryoku/works.jpg" alt="常緑工業が公式サイトで公開する庭園施工例" priority />} />
+    <CorporateHero company={jouryoku} variant="landscape" visual={<ReimaginedVisual src="/images/jouryoku/works-enhanced.webp" alt="常緑工業の公式施工例を高精細化した日本庭園の提案ビジュアル" caption="公式掲載の庭園施工例を元に、石・砂紋・植栽の仕事がより読み取れる高精細な見せ方へ改善。" tags={["LANDSCAPE", "GARDEN", "MAINTENANCE"]} priority />} />
     <IntroSection title="造園・土木・緑地管理" aside={<OfficialImage src="/images/jouryoku/landscape.jpg" alt="常緑工業の事業を示す横長ビジュアル" fit="contain" width={765} height={239} />}>
       <p>造園工事と一般土木工事に加え、工場緑地や学校樹木、野外施設の維持管理に取り組んでいます。</p>
       <p>植栽や外構を整えて地域の景観をつくる修景を、施工と維持管理の両面から支えます。</p>
