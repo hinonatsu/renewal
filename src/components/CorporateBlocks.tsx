@@ -130,7 +130,7 @@ export function ReimaginedVisual({ src, alt, caption, tags, priority = false }: 
     <figure className="reimagined-visual reveal">
       <Image src={src} alt={alt} fill sizes="(max-width: 760px) 100vw, 48vw" priority={priority} />
       <div className="reimagined-visual__label" aria-hidden="true">
-        <span>OFFICIAL SUBJECT</span><b>REIMAGINED</b>
+        <span>提案用イメージ</span><b>ILLUSTRATION</b>
       </div>
       <figcaption>
         <p>{caption}</p>
