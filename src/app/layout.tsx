@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja" className={`${japanese.variable} ${english.variable}`}>
+    <html lang="ja" data-scroll-behavior="smooth" className={`${japanese.variable} ${english.variable}`}>
       <body>{children}</body>
     </html>
   );

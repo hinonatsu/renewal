@@ -4,12 +4,12 @@ import Link from "next/link";
 import type { CorporateData, FactRow } from "@/data/companies/types";
 import { CorporateHeader } from "./CorporateHeader";
 
-export function CorporateShell({ company, children }: { company: CorporateData; children: ReactNode }) {
+export function CorporateShell({ company, currentPath, children }: { company: CorporateData; currentPath: string; children: ReactNode }) {
   const theme = { "--accent": company.accent, "--ink": company.dark } as CSSProperties;
   return (
     <div className={`corporate-site corporate-site--${company.motif}`} style={theme}>
       <a className="skip-link" href="#main-content">本文へ移動</a>
-      <CorporateHeader company={company} />
+      <CorporateHeader company={company} currentPath={currentPath} />
       <main id="main-content">{children}</main>
       <CorporateFooter company={company} />
     </div>
@@ -21,7 +21,7 @@ export function CorporateHero({ company, variant = "split", note }: { company: C
     <section className={`corporate-hero corporate-hero--${variant}`}>
       <div className="hero-copy reveal">
         <p className="hero-eyebrow">{company.heroEyebrow}</p>
-        <h1>{company.heroCopy}</h1>
+        <h1>{company.heroCopy.split("\n").map((line) => <span key={line}>{line}</span>)}</h1>
         <p className="hero-description">{company.description}</p>
       </div>
       <IndustryVisual motif={company.motif} label={company.industry} note={note} />
@@ -151,21 +151,24 @@ export function ContactBlock({ company, demoForm = false }: { company: Corporate
         {!company.phone && !company.email && <p>現在、Web上でご案内できる連絡窓口はありません。</p>}
       </div>
       {demoForm && (
-        <form className="demo-form" action="#" onSubmit={undefined}>
+        <form className="demo-form" aria-describedby={`${company.slug}-form-note`}>
           <label>会社名<input name="company" autoComplete="organization" /></label>
           <label>お名前<input name="name" autoComplete="name" /></label>
           <label>お問い合わせ内容<textarea name="message" rows={5} /></label>
           <button type="button" disabled>送信する</button>
-          <small>送信デモのため実際には送信されません</small>
+          <small id={`${company.slug}-form-note`}>送信デモのため実際には送信されません</small>
         </form>
       )}
     </section>
   );
 }
 
-export function DetailHero({ en, title, intro }: { en: string; title: string; intro: string }) {
+export function DetailHero({ en, title, intro, homeHref }: { en: string; title: string; intro: string; homeHref: string }) {
   return (
     <section className="detail-hero">
+      <nav className="detail-hero__breadcrumb" aria-label="パンくずリスト">
+        <Link href={homeHref}>HOME</Link><span aria-hidden="true">/</span><span aria-current="page">{en}</span>
+      </nav>
       <p>{en}</p><h1>{title}</h1><div className="detail-hero__line" /><p className="detail-hero__intro">{intro}</p>
     </section>
   );

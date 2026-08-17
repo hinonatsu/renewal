@@ -63,7 +63,8 @@ export default async function CorporatePage({ params }: { params: RouteParams })
   const record = records[company];
   if (!record || (section?.length ?? 0) > 1) notFound();
   const page = section?.[0];
-  return <CorporateShell company={record}>{page ? renderDetail(record, page) : renderHome(record)}</CorporateShell>;
+  const currentPath = `/renewal/${record.slug}${page ? `/${page}` : ""}`;
+  return <CorporateShell company={record} currentPath={currentPath}>{page ? renderDetail(record, page) : renderHome(record)}</CorporateShell>;
 }
 
 function renderHome(company: CorporateData) {
@@ -219,7 +220,7 @@ function OhtsukaHome() {
 function JouryokuHome() {
   return <>
     <CorporateHero company={jouryoku} variant="landscape" note="LANDSCAPE / CIVIL / MAINTENANCE" />
-    <IntroSection title="風景をつくり、緑を守る。" aside={<OfficialImage src="https://jouryoku.jp/wp/wp-content/uploads/2018/02/mainbanner.jpg" alt="常緑工業 公式サイトのランドスケープイメージ" priority />}>
+    <IntroSection title="風景をつくり、緑を守る。" aside={<OfficialImage src="/images/jouryoku/landscape.jpg" alt="常緑工業の公式ブランドイメージ" priority />}>
       <p>造園工事と一般土木工事を軸に、緑地保全メンテナンスまで一貫して取り組んでいます。</p>
       <p>庭園、公園、道路、工場緑地、学校や野外施設など、公式サイトで公開されている領域を写真とともに案内します。</p>
     </IntroSection>
@@ -232,7 +233,7 @@ function JouryokuHome() {
       ]} />
     </section>
     <FeatureBand en="WORKS" title="造園から土木まで、公開施工例。" body="個人庭園、老人ホーム前庭、県道123号線中妻バイパス、公園護岸・桟橋、ガラスカレット施工など、公式掲載の事例だけを紹介します.">
-      <OfficialImage src="http://serve-line-ssd.sakura.ne.jp/jouryoku/wp/wp-content/uploads/2015/05/07b113a1fb82b5aa399695219b8289711-1024x768.jpg" alt="常緑工業が公式サイトで公開する施工例" />
+      <OfficialImage src="/images/jouryoku/works.jpg" alt="常緑工業が公式サイトで公開する庭園施工例" />
     </FeatureBand>
     <CompanyLead company={jouryoku} />
     <ContactBlock company={jouryoku} />
@@ -294,19 +295,19 @@ function SuzukiHome() {
 
 function renderDetail(company: CorporateData, section: string) {
   if (section === "company") return <>
-    <DetailHero en="COMPANY" title="会社情報" intro={`${company.name}の所在地・事業内容など、基本情報をご案内します。`} />
+    <DetailHero en="COMPANY" title="会社情報" intro={`${company.name}の所在地・事業内容など、基本情報をご案内します。`} homeHref={`/renewal/${company.slug}`} />
     <DetailSection title="会社概要"><CompanyTable rows={company.facts} /></DetailSection>
     <ContactBlock company={company} />
   </>;
   if (section === "contact") return <>
-    <DetailHero en="CONTACT" title="お問い合わせ" intro="公開されている連絡先をご案内します。" />
+    <DetailHero en="CONTACT" title="お問い合わせ" intro="公開されている連絡先をご案内します。" homeHref={`/renewal/${company.slug}`} />
     <ContactBlock company={company} demoForm={["kit", "nihon-denji"].includes(company.slug)} />
   </>;
 
   const content = detailContent(company.slug, section);
   if (!content) notFound();
   return <>
-    <DetailHero en={content.en} title={content.title} intro={content.intro} />
+    <DetailHero en={content.en} title={content.title} intro={content.intro} homeHref={`/renewal/${company.slug}`} />
     <DetailSection title={content.heading}><BusinessGrid items={content.items} start={1} /></DetailSection>
     {content.note && <FeatureBand en="VERIFIED INFORMATION" title={content.note.title} body={content.note.body} dark><IndustryVisual motif={company.motif} label={content.en} /></FeatureBand>}
     <CompanyLead company={company} />

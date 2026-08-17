@@ -10,7 +10,7 @@ export const jouryoku: CorporateData = {
   fax: "0297-22-7417",
   email: "info@jouryoku.jp",
   heroEyebrow: "LANDSCAPE & ENVIRONMENT",
-  heroCopy: "人と地球にやさしい、\n修景づくり。",
+  heroCopy: "人と地球に、\nやさしい修景を。",
   description: "造園・土木工事から、緑地の維持管理まで。風景をつくり、育てます。",
   accent: "#4f743e",
   dark: "#1b281d",
@@ -36,4 +36,3 @@ export const jouryoku: CorporateData = {
     { sourceUrl: "https://jouryoku.jp/?page_id=97", sourcePage: "工事施工例", retrievedAt: "2026-08-16" },
   ],
 };
-
