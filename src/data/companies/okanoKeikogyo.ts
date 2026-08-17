@@ -10,8 +10,8 @@ export const okanoKeikogyo: CorporateData = {
   phone: "0297-27-0601",
   fax: "0297-27-3084",
   heroEyebrow: "METAL PROCESSING",
-  heroCopy: "切る、曲げる、\nつなぐ。",
-  description: "切断・プレス・穴あけ・タッピング・溶接まで、金属加工に取り組みます。",
+  heroCopy: "切断・プレス・溶接まで\n金属加工に対応",
+  description: "切断、プレス、穴あけ、タッピング、溶接、仕上の各工程に対応しています。",
   accent: "#a55234",
   dark: "#262321",
   motif: "metal",
@@ -32,5 +32,5 @@ export const okanoKeikogyo: CorporateData = {
     { sourceUrl: "https://www.atengineer.com/pr/okano/company", sourcePage: "企業プロフィール", retrievedAt: "2026-08-16" },
     { sourceUrl: "https://www.iis-net.or.jp/e-info/kigyou/show?id=719", sourcePage: "茨城県企業DB", retrievedAt: "2026-08-16" },
   ],
+  verificationNote: "設備情報は2018年8月20日更新の公開データに基づきます。現有設備、加工範囲、精度、ロット、納期は正式公開前に企業確認が必要です。",
 };
-

@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { CorporateData, FactRow } from "@/data/companies/types";
+import { navigationLabel } from "@/lib/navigation";
 import { CorporateHeader } from "./CorporateHeader";
 
 export function CorporateShell({ company, currentPath, children }: { company: CorporateData; currentPath: string; children: ReactNode }) {
@@ -9,6 +10,10 @@ export function CorporateShell({ company, currentPath, children }: { company: Co
   return (
     <div className={`corporate-site corporate-site--${company.motif}`} style={theme}>
       <a className="skip-link" href="#main-content">本文へ移動</a>
+      <div className="preview-notice" role="note">
+        <strong>非公式リニューアル提案</strong>
+        <span>掲載内容は企業確認前のプレビューです</span>
+      </div>
       <CorporateHeader company={company} currentPath={currentPath} />
       <main id="main-content">{children}</main>
       <CorporateFooter company={company} />
@@ -93,9 +98,9 @@ export function FeatureBand({ en, title, body, children, dark = false }: { en: s
   );
 }
 
-export function OfficialImage({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
+export function OfficialImage({ src, alt, priority = false, fit = "cover" }: { src: string; alt: string; priority?: boolean; fit?: "cover" | "contain" }) {
   return (
-    <div className="official-image">
+    <div className={`official-image official-image--${fit}`}>
       <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 55vw" priority={priority} />
     </div>
   );
@@ -104,7 +109,7 @@ export function OfficialImage({ src, alt, priority = false }: { src: string; alt
 export function TextLink({ href, label, sub }: { href: string; label: string; sub?: string }) {
   return (
     <Link className="text-link" href={href}>
-      <span>{sub}</span><strong>{label}</strong><b aria-hidden="true">↗</b>
+      <span>{sub}</span><strong>{label}</strong><b aria-hidden="true">→</b>
     </Link>
   );
 }
@@ -125,40 +130,91 @@ export function CompanyTable({ rows }: { rows: FactRow[] }) {
   );
 }
 
-export function CompanyLead({ company, copy }: { company: CorporateData; copy?: string }) {
+export function companyProfileRows(company: CorporateData): FactRow[] {
+  const rows = [...company.facts];
+  const contacts = company.contacts ?? [{ label: "代表窓口", phone: company.phone, fax: company.fax, email: company.email }];
+
+  for (const contact of contacts) {
+    const suffix = contacts.length > 1 ? `（${contact.label}）` : "";
+    if (contact.phone) rows.push({ label: `電話${suffix}`, value: contact.phone });
+    if (contact.fax) rows.push({ label: `FAX${suffix}`, value: contact.fax });
+    if (contact.email) rows.push({ label: `メール${suffix}`, value: contact.email });
+  }
+
+  const latestDate = company.sources.map((source) => source.retrievedAt).sort().at(-1);
+  if (latestDate) rows.push({ label: "情報確認日", value: latestDate.replaceAll("-", ".") });
+  return rows;
+}
+
+export function InformationSources({ company }: { company: CorporateData }) {
   return (
-    <section className="section section--company">
-      <SectionHeading en="COMPANY" jp="会社情報" />
-      <div className="company-lead">
-        <p>{copy ?? `${company.location}を拠点に、${company.industry}に取り組んでいます。`}</p>
-        <TextLink href={`/renewal/${company.slug}/company`} sub="PROFILE" label="会社情報を見る" />
+    <section className="section source-section" id="sources">
+      <SectionHeading en="SOURCES" jp="情報出典と公開前確認事項" />
+      <div className="source-layout">
+        <div className="verification-note">
+          <strong>このページについて</strong>
+          <p>企業サイトの非公式リニューアル提案です。掲載情報は下記ページを参照し、確認できない内容は推測で補っていません。</p>
+          {company.verificationNote && <p>{company.verificationNote}</p>}
+        </div>
+        <ul className="source-list">
+          {company.sources.map((source) => (
+            <li key={`${source.sourceUrl}-${source.sourcePage}`}>
+              <a href={source.sourceUrl} target="_blank" rel="noreferrer">
+                <span>{source.sourcePage}</span>
+                <small>{source.sourceUrl}</small>
+                <b aria-hidden="true">↗</b>
+              </a>
+              <time dateTime={source.retrievedAt}>確認日 {source.retrievedAt.replaceAll("-", ".")}</time>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-export function ContactBlock({ company, demoForm = false }: { company: CorporateData; demoForm?: boolean }) {
+export function CompanyLead({ company, copy }: { company: CorporateData; copy?: string }) {
   return (
-    <section className="contact-block" id="contact">
+    <section className="section section--company">
+      <SectionHeading en="COMPANY" jp="会社情報" />
+      <div className="company-lead">
+        <p>{copy ?? "会社概要、所在地、連絡先、掲載情報の確認日をご案内します。"}</p>
+        <TextLink href={`/renewal/${company.slug}/company`} sub="PROFILE & SOURCES" label="会社情報と出典を見る" />
+      </div>
+    </section>
+  );
+}
+
+export function ContactBlock({ company, pageHeading = false }: { company: CorporateData; pageHeading?: boolean }) {
+  const contacts = company.contacts ?? [{ label: "代表窓口", phone: company.phone, fax: company.fax, email: company.email }];
+  const availableContacts = contacts.filter((contact) => contact.phone || contact.fax || contact.email);
+  const officialSource = company.sources.find((source) => source.sourcePage.includes("公式") && !source.sourcePage.includes("候補"));
+  const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.location)}`;
+
+  return (
+    <section className={`contact-block ${pageHeading ? "contact-block--page" : ""}`} id="contact">
       <div>
         <p className="eyebrow">CONTACT</p>
-        <h2>お問い合わせ</h2>
-        <p>事業・製品・ご依頼については、公開されている窓口へお問い合わせください。</p>
+        {pageHeading ? <h1>お問い合わせ</h1> : <h2>お問い合わせ</h2>}
+        <p>事業・製品・ご依頼については、下記の連絡先をご利用ください。連絡先は2026年8月16日に確認した情報です。</p>
       </div>
-      <div className="contact-lines">
-        {company.phone && <a href={`tel:${company.phone.replace(/-/g, "")}`}><span>TEL</span><strong>{company.phone}</strong></a>}
-        {company.email && <a href={`mailto:${company.email}`}><span>EMAIL</span><strong>{company.email}</strong></a>}
-        {!company.phone && !company.email && <p>現在、Web上でご案内できる連絡窓口はありません。</p>}
+      <div className="contact-points">
+        {availableContacts.map((contact) => (
+          <section className="contact-point" key={contact.label} aria-label={contact.label}>
+            <h3>{contact.label}</h3>
+            {contact.phone && <a href={`tel:${contact.phone.replace(/-/g, "")}`}><span>TEL</span><strong>{contact.phone}</strong></a>}
+            {contact.fax && <p><span>FAX</span><strong>{contact.fax}</strong></p>}
+            {contact.email && <a href={`mailto:${contact.email}`}><span>EMAIL</span><strong>{contact.email}</strong></a>}
+          </section>
+        ))}
+        {availableContacts.length === 0 && (
+          <p className="contact-unavailable">確認できる電話・メールがないため、この提案版には連絡先を掲載していません。正式公開前に企業確認が必要です。</p>
+        )}
+        <div className="contact-actions">
+          <a href={mapHref} target="_blank" rel="noreferrer">所在地を地図で確認 <span aria-hidden="true">↗</span></a>
+          {officialSource && <a href={officialSource.sourceUrl} target="_blank" rel="noreferrer">現在の公式サイト <span aria-hidden="true">↗</span></a>}
+        </div>
       </div>
-      {demoForm && (
-        <form className="demo-form" aria-describedby={`${company.slug}-form-note`}>
-          <label>会社名<input name="company" autoComplete="organization" /></label>
-          <label>お名前<input name="name" autoComplete="name" /></label>
-          <label>お問い合わせ内容<textarea name="message" rows={5} /></label>
-          <button type="button" disabled>送信する</button>
-          <small id={`${company.slug}-form-note`}>送信デモのため実際には送信されません</small>
-        </form>
-      )}
     </section>
   );
 }
@@ -167,7 +223,7 @@ export function DetailHero({ en, title, intro, homeHref }: { en: string; title: 
   return (
     <section className="detail-hero">
       <nav className="detail-hero__breadcrumb" aria-label="パンくずリスト">
-        <Link href={homeHref}>HOME</Link><span aria-hidden="true">/</span><span aria-current="page">{en}</span>
+        <Link href={homeHref}>ホーム</Link><span aria-hidden="true">/</span><span aria-current="page">{en}</span>
       </nav>
       <p>{en}</p><h1>{title}</h1><div className="detail-hero__line" /><p className="detail-hero__intro">{intro}</p>
     </section>
@@ -181,11 +237,16 @@ export function DetailSection({ title, children }: { title: string; children: Re
 function CorporateFooter({ company }: { company: CorporateData }) {
   return (
     <footer className="corporate-footer">
-      <div className="corporate-footer__brand"><strong>{company.name}</strong><span>{company.latin}</span></div>
+      <div className="corporate-footer__brand"><strong>{company.name}</strong><span>非公式リニューアル提案</span></div>
       <nav aria-label={`${company.name} フッターナビゲーション`}>
-        {company.nav.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+        {company.nav.map((item) => <Link key={item.href} href={item.href}>{navigationLabel(item.label)}</Link>)}
+        <Link href={`/renewal/${company.slug}/company#sources`}>情報出典</Link>
+        <Link href={`/renewal/${company.slug}/policy`}>サイト方針</Link>
       </nav>
-      <div className="corporate-footer__bottom"><span>{company.location}</span><small>非公開プレビュー</small></div>
+      <div className="corporate-footer__bottom">
+        <span>{company.location}</span>
+        <small>企業名・企業情報に関する権利は各社に帰属します。</small>
+      </div>
     </footer>
   );
 }

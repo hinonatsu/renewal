@@ -1,6 +1,12 @@
 export type NavItem = { label: string; href: string };
 export type FactRow = { label: string; value: string };
 export type SourceMeta = { sourceUrl: string; sourcePage: string; retrievedAt: string };
+export type ContactPoint = {
+  label: string;
+  phone?: string;
+  fax?: string;
+  email?: string;
+};
 
 export type CorporateData = {
   slug: string;
@@ -21,5 +27,6 @@ export type CorporateData = {
   nav: NavItem[];
   facts: FactRow[];
   sources: SourceMeta[];
+  contacts?: ContactPoint[];
+  verificationNote?: string;
 };
-

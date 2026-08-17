@@ -10,8 +10,8 @@ export const suzukiLiving: CorporateData = {
   fax: "0297-23-2603",
   email: "livingts@pastel.ocn.ne.jp",
   heroEyebrow: "PROPERTY & LIVING",
-  heroCopy: "住まいを、\n地域のそばで。",
-  description: "不動産仲介と畳工事を通じて、住まいに関わる相談を受け付けています。",
+  heroCopy: "不動産仲介と畳工事の\n地域相談窓口",
+  description: "常総市で不動産仲介と畳工事を行っています。",
   accent: "#9b7653",
   dark: "#25231f",
   motif: "living",
@@ -29,5 +29,5 @@ export const suzukiLiving: CorporateData = {
   sources: [
     { sourceUrl: "https://joso.or.jp/member-info/construction-info/", sourcePage: "常総市商工会 会員情報", retrievedAt: "2026-08-16" },
   ],
+  verificationNote: "宅地建物取引業免許番号、営業エリア、営業時間、現在の物件情報、畳工事の施工範囲は、正式公開前に企業確認が必要です。",
 };
-

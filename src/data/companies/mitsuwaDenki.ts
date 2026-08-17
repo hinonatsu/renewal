@@ -10,8 +10,8 @@ export const mitsuwaDenki: CorporateData = {
   phone: "0297-24-3746",
   fax: "0297-24-5736",
   heroEyebrow: "ELECTRICAL ENGINEERING",
-  heroCopy: "電気を設計し、\n現場へつなぐ。",
-  description: "常総市を拠点に、電気設備の設計と施工を行う会社です。",
+  heroCopy: "電気設備を\n設計から施工まで",
+  description: "常総市を拠点に、屋内外の電気設備の設計・施工を行っています。",
   accent: "#2563a8",
   dark: "#101e2e",
   motif: "electric",
@@ -30,5 +30,5 @@ export const mitsuwaDenki: CorporateData = {
     { sourceUrl: "https://joso.or.jp/member-info/construction-info/", sourcePage: "常総市商工会 会員情報", retrievedAt: "2026-08-16" },
     { sourceUrl: "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=2050001029536", sourcePage: "Gビズインフォ", retrievedAt: "2026-08-16" },
   ],
+  verificationNote: "独立した公式サイトは確認できていません。業務内容は企業提出求人票と公的・地域団体情報に基づくため、正式公開前に企業確認が必要です。",
 };
-

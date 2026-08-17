@@ -7,13 +7,13 @@ Observed on 2026-08-16 at 1440 × 900 and 375 × 812. The implementation reprodu
 
 ## Observed principles
 
-- The desktop header is fixed and visually light. It occupies roughly 158px before compacting to a 64px mobile header.
+- A fixed disclosure bar identifies every company page as an unofficial renewal proposal. The light desktop header sits below it and compacts to a 64px mobile header.
 - The desktop content grid uses approximately 72px side gutters (5vw). Mobile uses 24px.
-- The hero is taller than a single viewport and combines a large photographic or graphic field with a restrained English preface, an oversized Japanese statement, and a small `SCROLL` cue.
+- The hero fits close to a single viewport and combines a company-specific graphic field with a restrained English preface, an oversized Japanese statement, and a small `SCROLL` cue.
 - Desktop hero Japanese typography reaches roughly 60px with generous tracking. Section Japanese headings are around 40px; English labels are around 24px.
 - Mobile type scales down deliberately: compact English labels, 32–42px Japanese display type, and controlled manual line breaks.
 - Body copy is intentionally narrow. The observed desktop measure is roughly 520–610px with 16px text, 32px line-height, and visible letter spacing.
-- Sections are long and paced: large visual field, concise explanatory copy, image/graphic break, then the next statement. Desktop section heights commonly exceed 700px.
+- Sections use deliberate pacing without making sparse content look artificially long: concise copy, a relevant visual break, then the next statement.
 - Adjacent cards share strict geometry, fine borders, and generous interior padding. Full-width contact areas use a dark field and inverted type.
 - English and Japanese headings are paired as semantic layers, not decorative duplication.
 - Image crops are decisive: portrait crops beside text, wide environmental images, and oversized imagery extending beyond normal text measures.
@@ -26,7 +26,7 @@ Observed on 2026-08-16 at 1440 × 900 and 375 × 812. The implementation reprodu
 - `--page-gutter`: `clamp(24px, 5vw, 72px)`
 - `--content-max`: `1296px`
 - `--text-measure`: `38rem`
-- `--section-space`: `clamp(96px, 13vw, 194px)`
+- `--section-space`: `clamp(82px, 9vw, 140px)`
 - `--card-gap`: `clamp(16px, 2.4vw, 32px)`
 - Desktop grid: 12 columns; asymmetric 5/7 and 6/6 compositions are preferred.
 - Mobile: one column, no horizontal overflow at 375px.
@@ -58,13 +58,14 @@ Observed on 2026-08-16 at 1440 × 900 and 375 × 812. The implementation reprodu
 ## Core components
 
 - `CorporateHeader`: fixed, brand-led, clear B2B navigation, keyboard-accessible mobile drawer.
-- `CorporateHero`: company-specific copy and industry graphic; no shared hero template composition.
+- `CorporateHero`: company-specific copy, graphic, proportion, crop, and background treatment.
 - `SectionHeading`: English semantic label above a large Japanese heading.
 - `FeatureLink`: large bordered navigation row with animated arrow.
-- `BusinessCard`: restrained numbered card for verified services or products.
-- `CompanyTable`: responsive definition list/table for verified corporate facts.
-- `ContactBlock`: company-specific phone/email or a disabled demo form note; never routes to the parent service.
-- `CorporateFooter`: company-only navigation and compact `非公開プレビュー` marker.
+- `BusinessCard`: restrained numbered card for services or products supported by a cited source; flexible wrapping avoids empty grid cells.
+- `CompanyTable`: responsive definition list/table for cited corporate facts, contact details, and information date.
+- `InformationSources`: visible external sources, retrieval dates, and company-specific pre-publication checks.
+- `ContactBlock`: company-specific phone/email/FAX and map/official-site links; unavailable details are stated plainly and no dummy form is shown.
+- `CorporateFooter`: company navigation, source/policy links, and compact `非公式リニューアル提案` marker.
 
 ## Company-specific visual motifs
 
@@ -81,9 +82,9 @@ Observed on 2026-08-16 at 1440 × 900 and 375 × 812. The implementation reprodu
 
 ## Responsive behavior
 
-- Header condenses to 64px with a text-and-line menu button.
-- Navigation opens as a full-height company-specific drawer; focus remains visible and Escape closes it.
-- Hero copy wraps with controlled Japanese line breaks and never depends on viewport overflow.
+- Header condenses to 64px with a text-and-line menu button; the disclosure bar remains visible.
+- Navigation opens as a full-height company-specific drawer; keyboard focus is trapped inside, Escape closes it, and short landscape viewports can scroll.
+- Hero copy wraps with controlled Japanese line breaks and remains inside the viewport down to 320px.
 - Split sections stack, but visual order is chosen per company rather than mechanically alternating.
 - Tables become definition-list rows with labels above values.
 - Buttons maintain at least 44px touch targets.
@@ -103,4 +104,3 @@ Observed on 2026-08-16 at 1440 × 900 and 375 × 812. The implementation reprodu
 - Decorative industry graphics are implemented with CSS to avoid falsely presenting generated objects as real products or facilities.
 - Real photographs, when used, must come from the corresponding company's official site and use `next/image` with explicit sizing.
 - Keep client JavaScript limited to the mobile navigation and small reveal enhancements.
-

@@ -9,8 +9,8 @@ export const kit: CorporateData = {
   postal: "300-3264",
   email: "sales@kit-inc.com",
   heroEyebrow: "CONNECTING TECHNOLOGY",
-  heroCopy: "一本の線から、\n確かな接続を。",
-  description: "ワイヤーハーネス加工・組立加工と、圧着・検査設備によるものづくり。",
+  heroCopy: "ワイヤーハーネスを\n加工・組立・検査",
+  description: "つくば市でワイヤーハーネスの加工・組立と、圧着・電気検査を行っています。",
   accent: "#d84b2f",
   dark: "#172027",
   motif: "cable",
@@ -32,5 +32,5 @@ export const kit: CorporateData = {
     { sourceUrl: "https://www.kit-inc.com/kaisya.shtml", sourcePage: "沿革・設備", retrievedAt: "2026-08-16" },
     { sourceUrl: "https://www.kit-inc.com/apli.html", sourcePage: "圧着端子設備一覧", retrievedAt: "2026-08-16" },
   ],
+  verificationNote: "代表者、資本金、従業員数、電話番号、認証、加工範囲は、正式公開前に企業確認が必要です。設備・端子情報は2025年1月1日時点の公開情報です。",
 };
-

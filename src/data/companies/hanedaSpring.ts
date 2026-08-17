@@ -7,8 +7,8 @@ export const hanedaSpring: CorporateData = {
   industry: "精密スプリング・ばね製造",
   location: "茨城県つくば市上横場1994-2",
   heroEyebrow: "PRECISION SPRINGS",
-  heroCopy: "小さなばねに、\n確かな役割を。",
-  description: "茨城県つくば市の精密スプリング・ばね製造会社です。",
+  heroCopy: "精密スプリング・ばねを\n製造する会社",
+  description: "茨城県つくば市上横場に所在する、精密スプリング・ばねの製造会社です。",
   accent: "#3f6d87",
   dark: "#18232b",
   motif: "spring",
@@ -27,5 +27,5 @@ export const hanedaSpring: CorporateData = {
     { sourceUrl: "http://hanehatsu.web.fc2.com/", sourcePage: "公式候補（転送先停止）", retrievedAt: "2026-08-16" },
     { sourceUrl: "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=7010801009802", sourcePage: "Gビズインフォ", retrievedAt: "2026-08-16" },
   ],
+  verificationNote: "製品形状、材料、寸法、設備、品質管理、電話、メールは確認できていません。正式公開前に企業から一次情報の提供を受ける必要があります。",
 };
-

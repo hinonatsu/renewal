@@ -9,8 +9,8 @@ export const nihonDenji: CorporateData = {
   phone: "0297-22-7771",
   fax: "0297-22-7761",
   heroEyebrow: "SOLENOID ENGINEERING",
-  heroCopy: "動きを生む、\n電磁力をつくる。",
-  description: "DCソレノイドとエレクトロマグネットを、設計から製造・販売まで。",
+  heroCopy: "DCソレノイドを\n設計・製造・販売",
+  description: "DCソレノイド、エレクトロマグネットと応用製品を取り扱っています。",
   accent: "#3d56b2",
   dark: "#141a2d",
   motif: "magnet",
@@ -34,5 +34,5 @@ export const nihonDenji: CorporateData = {
     { sourceUrl: "https://www.nihondenji.co.jp/product.htm", sourcePage: "製品案内", retrievedAt: "2026-08-16" },
     { sourceUrl: "https://www.nihondenji.co.jp/company.htm", sourcePage: "会社概要", retrievedAt: "2026-08-16" },
   ],
+  verificationNote: "代表者、従業員数など時点で変わる会社情報と、製品の在庫・価格・納期は、正式公開前に企業確認が必要です。",
 };
-

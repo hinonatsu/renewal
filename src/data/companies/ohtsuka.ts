@@ -10,8 +10,8 @@ export const ohtsuka: CorporateData = {
   phone: "029-864-0156",
   fax: "029-864-2616",
   heroEyebrow: "RESEARCH & PRECISION",
-  heroCopy: "研究の構想を、\n動く装置へ。",
-  description: "実験装置の設計・製造、試作開発、治具、精密部品加工を一貫して支えます。",
+  heroCopy: "実験装置・精密部品を\n設計から製作まで",
+  description: "実験装置、試作機、治具、精密部品を設計・加工・組立まで一貫して製作します。",
   accent: "#18827d",
   dark: "#132525",
   motif: "precision",
@@ -35,5 +35,5 @@ export const ohtsuka: CorporateData = {
     { sourceUrl: "https://www.mo-ohtsuka.co.jp/company.html", sourcePage: "会社概要・設備", retrievedAt: "2026-08-16" },
     { sourceUrl: "https://www.mo-ohtsuka.co.jp/products.html", sourcePage: "製品・加工事例", retrievedAt: "2026-08-16" },
   ],
+  verificationNote: "設立年は公式ページ内に表記の不整合があるため掲載していません。設備の現有状況、加工範囲、納期は正式公開前に企業確認が必要です。",
 };
-

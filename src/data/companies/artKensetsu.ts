@@ -10,7 +10,7 @@ export const artKensetsu: CorporateData = {
   fax: "0297-20-4545",
   email: "art@iris.ocn.ne.jp",
   heroEyebrow: "CONSTRUCTION",
-  heroCopy: "地域に、\n確かな建設を。",
+  heroCopy: "常総市を拠点とする\n建設会社",
   description: "茨城県常総市を拠点とする建設会社です。",
   accent: "#8a674b",
   dark: "#292520",
@@ -29,5 +29,5 @@ export const artKensetsu: CorporateData = {
   sources: [
     { sourceUrl: "https://joso.or.jp/member-info/construction-info/", sourcePage: "常総市商工会 会員情報", retrievedAt: "2026-08-16" },
   ],
+  verificationNote: "施工分野、施工実績、工法、許可番号、代表者、創業年、資本金、従業員数は確認できていません。正式公開前に企業確認が必要です。",
 };
-

@@ -1,6 +1,6 @@
 # B2B Corporate Renewal Sites
 
-Web制作サービスの親サイトと、10社の独立した企業サイトプレビューを1つのNext.jsプロジェクトで管理します。企業サイトは相互リンクせず、`noindex,nofollow` と `robots.txt` の両方で検索対象外にしています。公開sitemapには親サイトだけを含めます。
+Web制作サービスの親サイトと、10社の企業サイト・リニューアル提案を1つのNext.jsプロジェクトで管理します。提案ページはすべて非公式であることを明示し、`noindex,nofollow` と `robots.txt` の両方で検索対象外にしています。公開sitemapには親サイトだけを含めます。
 
 ## セットアップ
 
@@ -27,6 +27,7 @@ npm run build
 
 ```text
 src/app/                       App Router、親サイト、robots、sitemap
+src/app/renewal/               10社の提案一覧
 src/app/renewal/[company]/     企業別HOME・サブページ
 src/components/                共通の低レベルUI
 src/data/companies/            企業別の検証済み事実と出典metadata
@@ -47,16 +48,16 @@ DESIGN_SYSTEM.md               デザイン原則とトークン
 - `/renewal/okano-keikogyo/` — process / equipment / company / contact
 - `/renewal/suzuki-living/` — service / company / contact
 
-`/renewal`自体には一覧ページを置かず、各企業のURLを知っている場合だけアクセスできる構造です。
+`/renewal`に10社の提案一覧を置いています。一覧と各企業ページは検索対象外ですが、親サイトから内容を確認できます。
 
 ## 新しい企業を追加する方法
 
 1. `research/{slug}.md`を作成し、公式情報と意図的に省いた事実を記録します。
-2. `src/data/companies/{company}.ts`へ会社名、ナビ、確認済み事実、出典metadataを追加します。
+2. `src/data/companies/{company}.ts`へ会社名、ナビ、確認できた事実、連絡先、出典metadata、公開前確認事項を追加します。
 3. `src/app/renewal/[company]/[[...section]]/page.tsx`へ、その企業専用のHOMEと必要なサブページを追加します。
-4. 既存企業へのリンクが混入していないか、モバイル幅、metadata、404を確認します。
+4. `src/data/companies/index.ts`へ追加し、一覧、モバイル幅、metadata、404を確認します。
 5. `npm run lint`と`npm run build`を実行します。
 
 ## researchファイルの更新
 
-公式サイトを再確認した日付、参照ページ、検証済み事実、画像、見つかったページ、検証できず省いた情報を追記します。表側の企業データを変更するときは、同じ変更で`sourceUrl`、`sourcePage`、`retrievedAt`も更新してください。第三者情報は公式サイトへの到達補助にのみ使い、企業自身の主張として扱いません。
+公式サイトや公的資料を再確認した日付、参照ページ、確認できた事実、画像、見つかったページ、確認できず省いた情報を追記します。表側の企業データを変更するときは、同じ変更で`sourceUrl`、`sourcePage`、`retrievedAt`も更新してください。第三者情報に基づく内容は出典を明示し、企業自身の主張として扱いません。
