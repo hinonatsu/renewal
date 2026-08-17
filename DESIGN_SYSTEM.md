@@ -7,9 +7,9 @@ Observed on 2026-08-16 at 1440 × 900 and 375 × 812. The implementation reprodu
 
 ## Observed principles
 
-- A fixed disclosure bar identifies every company page as an unofficial renewal proposal. The light desktop header sits below it and compacts to a 64px mobile header.
+- A fixed 28px disclosure bar identifies every company page as an unofficial renewal proposal and links to the site policy. The light desktop header sits below it and compacts to a 60px mobile header.
 - The desktop content grid uses approximately 72px side gutters (5vw). Mobile uses 24px.
-- The hero fits close to a single viewport and combines a company-specific graphic field with a restrained English preface, an oversized Japanese statement, and a small `SCROLL` cue.
+- The hero fits close to a single viewport and combines a company-specific graphic field with a restrained English preface, a controlled Japanese statement, and two task-oriented actions.
 - Desktop hero Japanese typography reaches roughly 60px with generous tracking. Section Japanese headings are around 40px; English labels are around 24px.
 - Mobile type scales down deliberately: compact English labels, 32–42px Japanese display type, and controlled manual line breaks.
 - Body copy is intentionally narrow. The observed desktop measure is roughly 520–610px with 16px text, 32px line-height, and visible letter spacing.
@@ -26,7 +26,7 @@ Observed on 2026-08-16 at 1440 × 900 and 375 × 812. The implementation reprodu
 - `--page-gutter`: `clamp(24px, 5vw, 72px)`
 - `--content-max`: `1296px`
 - `--text-measure`: `38rem`
-- `--section-space`: `clamp(82px, 9vw, 140px)`
+- `--section-space`: `clamp(72px, 7vw, 104px)`
 - `--card-gap`: `clamp(16px, 2.4vw, 32px)`
 - Desktop grid: 12 columns; asymmetric 5/7 and 6/6 compositions are preferred.
 - Mobile: one column, no horizontal overflow at 375px.
@@ -35,8 +35,8 @@ Observed on 2026-08-16 at 1440 × 900 and 375 × 812. The implementation reprodu
 
 - Japanese: optimized Noto Sans JP, with system Japanese sans-serif fallback.
 - English: Geist variable sans-serif.
-- Hero Japanese: `clamp(3rem, 6.2vw, 6.75rem)`, line-height `1.12`, tracking `0.04em`.
-- Section Japanese: `clamp(2rem, 4vw, 4rem)`, line-height `1.28`, tracking `0.04em`.
+- Hero Japanese: `clamp(2.75rem, 4.65vw, 4.5rem)`, line-height `1.24`, tracking `0.025em`.
+- Section Japanese: `clamp(2.125rem, 3.25vw, 3.125rem)`, line-height `1.38`, tracking `0.045em`.
 - English label: `clamp(.72rem, 1.2vw, 1rem)`, uppercase, tracking `0.16em`.
 - Body: `clamp(.95rem, 1.1vw, 1.05rem)`, line-height `2`, tracking `0.04em`.
 - Numeric and product codes use tabular figures where useful.
@@ -61,7 +61,7 @@ Observed on 2026-08-16 at 1440 × 900 and 375 × 812. The implementation reprodu
 - `CorporateHero`: company-specific copy, graphic, proportion, crop, and background treatment.
 - `SectionHeading`: English semantic label above a large Japanese heading.
 - `FeatureLink`: large bordered navigation row with animated arrow.
-- `BusinessCard`: restrained numbered card for services or products supported by a cited source; flexible wrapping avoids empty grid cells.
+- `BusinessCard`: restrained numbered card for services or products supported by a cited source; only navigable cards receive link styling and a visible action label.
 - `CompanyTable`: responsive definition list/table for cited corporate facts, contact details, and information date.
 - `InformationSources`: visible external sources, retrieval dates, and company-specific pre-publication checks.
 - `ContactBlock`: company-specific phone/email/FAX and map/official-site links; unavailable details are stated plainly and no dummy form is shown.
@@ -82,7 +82,7 @@ Observed on 2026-08-16 at 1440 × 900 and 375 × 812. The implementation reprodu
 
 ## Responsive behavior
 
-- Header condenses to 64px with a text-and-line menu button; the disclosure bar remains visible.
+- Header condenses to 60px with a text-and-line menu button; the disclosure bar remains visible.
 - Navigation opens as a full-height company-specific drawer; keyboard focus is trapped inside, Escape closes it, and short landscape viewports can scroll.
 - Hero copy wraps with controlled Japanese line breaks and remains inside the viewport down to 320px.
 - Split sections stack, but visual order is chosen per company rather than mechanically alternating.

@@ -46,8 +46,14 @@ export function CorporateHeader({ company, currentPath }: { company: CorporateDa
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    const backgroundRegions = [document.querySelector("main"), document.querySelector("footer")].filter(Boolean) as HTMLElement[];
+    for (const region of backgroundRegions) {
+      if (open) region.setAttribute("inert", "");
+      else region.removeAttribute("inert");
+    }
     return () => {
       document.body.style.overflow = "";
+      for (const region of backgroundRegions) region.removeAttribute("inert");
     };
   }, [open]);
 
@@ -65,7 +71,7 @@ export function CorporateHeader({ company, currentPath }: { company: CorporateDa
             className={currentPath === item.href ? "is-active" : undefined}
             aria-current={currentPath === item.href ? "page" : undefined}
           >
-            {navigationLabel(item.label)}
+            {item.displayLabel ?? navigationLabel(item.label)}
           </Link>
         ))}
       </nav>
@@ -103,7 +109,7 @@ export function CorporateHeader({ company, currentPath }: { company: CorporateDa
               onClick={() => setOpen(false)}
               tabIndex={open ? 0 : -1}
             >
-              <span>{String(index + 1).padStart(2, "0")}</span>{navigationLabel(item.label)}<b aria-hidden="true">→</b>
+              <span>{String(index + 1).padStart(2, "0")}</span>{item.displayLabel ?? navigationLabel(item.label)}<b aria-hidden="true">→</b>
             </Link>
           ))}
         </nav>
