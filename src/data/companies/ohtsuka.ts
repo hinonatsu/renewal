@@ -9,9 +9,9 @@ export const ohtsuka: CorporateData = {
   postal: "300-3253",
   phone: "029-864-0156",
   fax: "029-864-2616",
-  heroEyebrow: "RESEARCH & PRECISION",
-  heroCopy: "実験装置と\n精密部品を\n構想から製作まで",
-  description: "構想スケッチから設計、部品調達、精密加工、組立まで、研究開発向けの装置と部品づくりを支えます。",
+  heroEyebrow: "FROM SKETCH TO PRODUCT",
+  heroCopy: "図面がなくても。\nポンチ絵から製品へ。\n設計から製作まで。",
+  description: "構想段階のスケッチから設計、部品調達、精密加工、組立まで。研究開発向けの装置づくりを一貫して支えます。",
   heroActions: [
     { label: "製品・加工事例を見る", href: "/renewal/ohtsuka/products" },
     { label: "設計・製作体制を見る", href: "/renewal/ohtsuka/capability", secondary: true },
@@ -36,7 +36,7 @@ export const ohtsuka: CorporateData = {
     { label: "業務内容", value: "実験装置の設計・製造、試作品の開発、治具製作、部品加工" },
   ],
   sources: [
-    { sourceUrl: "https://www.mo-ohtsuka.co.jp/", sourcePage: "公式トップ", retrievedAt: "2026-08-16" },
+    { sourceUrl: "https://www.mo-ohtsuka.co.jp/", sourcePage: "公式トップ", retrievedAt: "2026-08-17" },
     { sourceUrl: "https://www.mo-ohtsuka.co.jp/company.html", sourcePage: "会社概要・設備", retrievedAt: "2026-08-16" },
     { sourceUrl: "https://www.mo-ohtsuka.co.jp/products.html", sourcePage: "製品・加工事例", retrievedAt: "2026-08-16" },
   ],

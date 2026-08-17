@@ -9,9 +9,9 @@ export const kuraEnterprise: CorporateData = {
   postal: "303-0024",
   phone: "0297-23-3988",
   fax: "0297-22-1476",
-  heroEyebrow: "BUILDING THE LOCAL STANDARD",
-  heroCopy: "常総市の\n建設・設備工事と\n不動産の相談窓口",
-  description: "建築・土木、給排水・電気設備、不動産の三つの領域から、相談内容に合う窓口を選べます。",
+  heroEyebrow: "FROM ROOMS TO PUBLIC WORKS",
+  heroCopy: "お部屋探しから\nリフォーム、\n公共工事まで。",
+  description: "建築・土木、給排水・電気設備、不動産まで。公式サイトが掲げる幅広い相談領域を、目的に合う窓口から選べます。",
   heroActions: [
     { label: "建設・設備工事を見る", href: "/renewal/kura-enterprise/business" },
     { label: "不動産の相談内容を見る", href: "/renewal/kura-enterprise/real-estate", secondary: true },
@@ -34,7 +34,7 @@ export const kuraEnterprise: CorporateData = {
     { label: "事業", value: "総合建設・不動産・電気工事" },
   ],
   sources: [
-    { sourceUrl: "http://www.kura-ep.co.jp/index.htm.htm", sourcePage: "公式トップ", retrievedAt: "2026-08-16" },
+    { sourceUrl: "http://www.kura-ep.co.jp/index.htm.htm", sourcePage: "公式トップ", retrievedAt: "2026-08-17" },
     { sourceUrl: "http://www.kura-ep.co.jp/kaisyaannai.htm", sourcePage: "会社案内", retrievedAt: "2026-08-16" },
     { sourceUrl: "http://www.kura-ep.co.jp/kouji.htm", sourcePage: "建築・電気", retrievedAt: "2026-08-16" },
   ],

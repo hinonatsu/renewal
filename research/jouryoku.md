@@ -1,6 +1,6 @@
 # 常緑工業株式会社
 
-Retrieved: 2026-08-16
+Retrieved: 2026-08-17
 
 ## Official sources
 
@@ -26,6 +26,11 @@ Retrieved: 2026-08-16
 
 - 公式サイトに施工・緑地保全・作業写真がある。必要最小限を `next/image` で使用する。
 
+## Official language used in the proposal
+
+- 公式サイトのヘッダーに掲げられた「人と地球にやさしい修景づくり」を確認。
+- 提案Heroでも企業固有のメッセージとして同文言を使用し、本文では造園・土木・緑地管理とのつながりを補足する。
+
 ## Pages found
 
 - HOME、会社概要、沿革、事業内容、施工例、緑地保全、毛虫駆除、外壁洗浄、問い合わせ。
@@ -33,4 +38,3 @@ Retrieved: 2026-08-16
 ## Facts intentionally omitted because they could not be verified
 
 - 現在の代表者、従業員数、個別案件の発注者・年度・金額、許可の現行性。
-

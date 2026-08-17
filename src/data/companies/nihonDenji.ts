@@ -8,9 +8,9 @@ export const nihonDenji: CorporateData = {
   location: "茨城県常総市中妻町2750番地",
   phone: "0297-22-7771",
   fax: "0297-22-7761",
-  heroEyebrow: "SOLENOID ENGINEERING",
-  heroCopy: "DCソレノイドの\n設計・製造・販売",
-  description: "DCソレノイドとエレクトロマグネットを、シリーズ・型式と仕様検討項目から探せます。",
+  heroEyebrow: "DESIGN / MANUFACTURE / SALES",
+  heroCopy: "設計・製造・販売を\n一貫体制で。\n高品質な製品を。",
+  description: "DCソレノイドとエレクトロマグネットを一貫体制で提供。シリーズ・型式と仕様検討項目から探せます。",
   heroActions: [
     { label: "型式から製品を探す", href: "/renewal/nihon-denji/products" },
     { label: "設計・仕様項目を見る", href: "/renewal/nihon-denji/technology", secondary: true },
@@ -35,7 +35,7 @@ export const nihonDenji: CorporateData = {
     { label: "従業員数", value: "40名" },
   ],
   sources: [
-    { sourceUrl: "https://www.nihondenji.co.jp/", sourcePage: "公式トップ", retrievedAt: "2026-08-16" },
+    { sourceUrl: "https://www.nihondenji.co.jp/", sourcePage: "公式トップ", retrievedAt: "2026-08-17" },
     { sourceUrl: "https://www.nihondenji.co.jp/product.htm", sourcePage: "製品案内", retrievedAt: "2026-08-16" },
     { sourceUrl: "https://www.nihondenji.co.jp/company.htm", sourcePage: "会社概要", retrievedAt: "2026-08-16" },
   ],
