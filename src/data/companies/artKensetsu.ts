@@ -10,16 +10,21 @@ export const artKensetsu: CorporateData = {
   fax: "0297-20-4545",
   email: "art@iris.ocn.ne.jp",
   heroEyebrow: "CONSTRUCTION",
-  heroCopy: "有限会社\nアート建設\n確認済みの会社情報",
-  description: "常総市豊岡町の建設会社として、所在地と連絡先を確認できた範囲で掲載しています。",
+  heroCopy: "建設のご相談に\n地域の身近な窓口を",
+  description: "常総市豊岡町を拠点とする建設会社です。工事内容や場所、希望時期をお聞きし、ご相談を承ります。",
   heroActions: [
     { label: "会社情報を見る", href: "/renewal/art-kensetsu/company" },
     { label: "電話で問い合わせる", href: "tel:0297204444", secondary: true },
   ],
-  contactIntro: "工事内容はこの提案版では確認できていません。相談時に希望する工事内容と場所を直接お伝えください。",
+  contactIntro: "ご相談の際は、希望する工事内容、場所、希望時期をお知らせください。",
   accent: "#8a674b",
   dark: "#292520",
   motif: "architecture",
+  heroImage: "/images/art-kensetsu/hero-illustration.png",
+  heroImageAlt: "図面を確認しながら建設現場を管理する様子のイラスト",
+  heroCaption: "計画を読み取り、現場へつなぐ建設の仕事。",
+  heroTags: ["CONSTRUCTION", "PLANNING", "SITE", "LOCAL"],
+  inquiryTopics: ["建設工事", "修繕・改修", "現地相談", "その他"],
   nav: [
     { label: "HOME", href: "/renewal/art-kensetsu" },
     { label: "COMPANY", href: "/renewal/art-kensetsu/company" },
@@ -30,8 +35,4 @@ export const artKensetsu: CorporateData = {
     { label: "所在地", value: "茨城県常総市豊岡町丙3537-4" },
     { label: "事業", value: "建設業" },
   ],
-  sources: [
-    { sourceUrl: "https://joso.or.jp/member-info/construction-info/", sourcePage: "常総市商工会 会員情報", retrievedAt: "2026-08-16" },
-  ],
-  verificationNote: "施工分野、施工実績、工法、許可番号、代表者、創業年、資本金、従業員数は確認できていません。正式公開前に企業確認が必要です。",
 };

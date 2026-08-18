@@ -20,6 +20,11 @@ export const kuraEnterprise: CorporateData = {
   accent: "#a54932",
   dark: "#1d2529",
   motif: "grid",
+  heroImage: "/images/kura-enterprise/hero-illustration.webp",
+  heroImageAlt: "建築・設備・不動産の相談領域を表した建築イラスト",
+  heroCaption: "建築・土木、設備工事、不動産を一つの窓口から。",
+  heroTags: ["CONSTRUCTION", "PROPERTY", "ELECTRICAL"],
+  inquiryTopics: ["建築・リフォーム", "土木・設備工事", "不動産", "その他"],
   nav: [
     { label: "HOME", href: "/renewal/kura-enterprise" },
     { label: "BUSINESS", href: "/renewal/kura-enterprise/business" },
@@ -33,14 +38,8 @@ export const kuraEnterprise: CorporateData = {
     { label: "創業", value: "昭和45年" },
     { label: "事業", value: "総合建設・不動産・電気工事" },
   ],
-  sources: [
-    { sourceUrl: "http://www.kura-ep.co.jp/index.htm.htm", sourcePage: "公式トップ", retrievedAt: "2026-08-17" },
-    { sourceUrl: "http://www.kura-ep.co.jp/kaisyaannai.htm", sourcePage: "会社案内", retrievedAt: "2026-08-16" },
-    { sourceUrl: "http://www.kura-ep.co.jp/kouji.htm", sourcePage: "建築・電気", retrievedAt: "2026-08-16" },
-  ],
   contacts: [
     { label: "建築部", phone: "0297-23-1335", fax: "0297-22-1476" },
     { label: "不動産部", phone: "0297-23-3988", fax: "0297-22-1476" },
   ],
-  verificationNote: "現行の建設業許可、宅地建物取引業免許、資格者数、募集中物件は、正式公開前に企業確認が必要です。",
 };

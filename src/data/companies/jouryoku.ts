@@ -20,6 +20,12 @@ export const jouryoku: CorporateData = {
   accent: "#4f743e",
   dark: "#1b281d",
   motif: "green",
+  heroImage: "/images/jouryoku/works-illustration.webp",
+  heroImageAlt: "石、砂紋、植栽で構成した日本庭園のイラスト",
+  heroCaption: "造園から維持管理まで、地域の景観を長く整える。",
+  heroTags: ["LANDSCAPE", "GARDEN", "CIVIL WORKS", "MAINTENANCE"],
+  inquiryTopics: ["造園工事", "一般土木", "緑地管理", "環境メンテナンス"],
+  logo: { src: "/images/jouryoku/logo.jpg", width: 420, height: 64, alt: "常緑工業株式会社" },
   nav: [
     { label: "HOME", href: "/renewal/jouryoku" },
     { label: "BUSINESS", href: "/renewal/jouryoku/business" },
@@ -35,10 +41,4 @@ export const jouryoku: CorporateData = {
     { label: "本社", value: "茨城県常総市中妻町5192番地" },
     { label: "事業", value: "造園工事、一般土木工事、産業廃棄物収集運搬業" },
   ],
-  sources: [
-    { sourceUrl: "https://www.jouryoku.jp/", sourcePage: "公式トップ", retrievedAt: "2026-08-17" },
-    { sourceUrl: "https://jouryoku.jp/?page_id=16", sourcePage: "事業内容", retrievedAt: "2026-08-16" },
-    { sourceUrl: "https://jouryoku.jp/?page_id=97", sourcePage: "工事施工例", retrievedAt: "2026-08-16" },
-  ],
-  verificationNote: "現在の代表者、従業員数、許可の現行性、個別案件の発注者・年度・金額は、正式公開前に企業確認が必要です。",
 };

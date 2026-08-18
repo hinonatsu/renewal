@@ -20,6 +20,11 @@ export const suzukiLiving: CorporateData = {
   accent: "#9b7653",
   dark: "#25231f",
   motif: "living",
+  heroImage: "/images/suzuki-living/hero-illustration.png",
+  heroImageAlt: "不動産相談と畳工事の二つのサービスを描いたイラスト",
+  heroCaption: "不動産のご相談と畳工事を、それぞれ分かりやすい窓口で。",
+  heroTags: ["PROPERTY", "LIVING", "TATAMI", "CONSULTATION"],
+  inquiryTopics: ["不動産仲介", "賃貸相談", "畳工事", "その他"],
   nav: [
     { label: "HOME", href: "/renewal/suzuki-living" },
     { label: "SERVICE", displayLabel: "相談内容", href: "/renewal/suzuki-living/service" },
@@ -31,8 +36,4 @@ export const suzukiLiving: CorporateData = {
     { label: "所在地", value: "茨城県常総市水海道淵頭町2949" },
     { label: "事業", value: "不動産仲介・畳工事" },
   ],
-  sources: [
-    { sourceUrl: "https://joso.or.jp/member-info/construction-info/", sourcePage: "常総市商工会 会員情報", retrievedAt: "2026-08-16" },
-  ],
-  verificationNote: "宅地建物取引業免許番号、営業エリア、営業時間、現在の物件情報、畳工事の施工範囲は、正式公開前に企業確認が必要です。",
 };

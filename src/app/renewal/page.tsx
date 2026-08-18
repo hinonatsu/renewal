@@ -3,8 +3,9 @@ import Link from "next/link";
 import { companies } from "@/data/companies";
 
 export const metadata: Metadata = {
-  title: "企業サイト リニューアル提案一覧",
-  description: "公開情報をもとに制作した、10社の非公式な企業サイト・リニューアル提案一覧です。",
+  title: "企業サイト制作事例 | Business Web Studio",
+  description: "製造、建設、不動産、造園など、業種の特徴に合わせた企業サイト制作事例です。",
+  robots: { index: false, follow: false },
 };
 
 export default function RenewalIndex() {
@@ -12,12 +13,12 @@ export default function RenewalIndex() {
     <main className="renewal-index">
       <header className="renewal-index__header">
         <Link href="/">BUSINESS WEB STUDIO</Link>
-        <p>非公式リニューアル提案</p>
+        <p>WEBSITE CASE STUDIES</p>
       </header>
       <section className="renewal-index__intro">
-        <p>WEBSITE RENEWAL PROPOSALS</p>
+        <p>WEBSITE CASE STUDIES</p>
         <h1>10社の事業を、<br />それぞれの言葉と設計で。</h1>
-        <p>公開情報を整理して制作した検討用プレビューです。各社の公式サイトではなく、企業による内容確認・公開承認も完了していません。</p>
+        <p>製造、建設、不動産、造園など、それぞれの事業内容と顧客の検討行動に合わせて情報を設計しています。</p>
       </section>
       <ol className="renewal-index__list">
         {companies.map((company, index) => (

@@ -20,6 +20,11 @@ export const mitsuwaDenki: CorporateData = {
   accent: "#2563a8",
   dark: "#101e2e",
   motif: "electric",
+  heroImage: "/images/mitsuwa-denki/hero-illustration.png",
+  heroImageAlt: "配電盤、照明、配管・配線を描いた電気設備工事のイラスト",
+  heroCaption: "現場調査と設計から、配管・配線、器具取付まで。",
+  heroTags: ["SURVEY", "DESIGN", "WIRING", "INSTALLATION"],
+  inquiryTopics: ["現場調査", "設計・見積", "配管・配線", "器具取付"],
   nav: [
     { label: "HOME", href: "/renewal/mitsuwa-denki" },
     { label: "SERVICE", displayLabel: "工事内容", href: "/renewal/mitsuwa-denki/service" },
@@ -31,9 +36,4 @@ export const mitsuwaDenki: CorporateData = {
     { label: "所在地", value: "〒300-2512 茨城県常総市大輪町2275" },
     { label: "事業", value: "電気設備設計・施工" },
   ],
-  sources: [
-    { sourceUrl: "https://joso.or.jp/member-info/construction-info/", sourcePage: "常総市商工会 会員情報", retrievedAt: "2026-08-16" },
-    { sourceUrl: "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=2050001029536", sourcePage: "Gビズインフォ", retrievedAt: "2026-08-16" },
-  ],
-  verificationNote: "独立した公式サイトは確認できていません。業務内容は企業提出求人票と公的・地域団体情報に基づくため、正式公開前に企業確認が必要です。",
 };

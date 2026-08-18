@@ -1,6 +1,5 @@
 export type NavItem = { label: string; displayLabel?: string; href: string };
 export type FactRow = { label: string; value: string };
-export type SourceMeta = { sourceUrl: string; sourcePage: string; retrievedAt: string };
 export type HeroAction = {
   label: string;
   href: string;
@@ -11,6 +10,13 @@ export type ContactPoint = {
   phone?: string;
   fax?: string;
   email?: string;
+};
+
+export type BrandLogo = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
 };
 
 export type CorporateData = {
@@ -31,9 +37,13 @@ export type CorporateData = {
   accent: string;
   dark: string;
   motif: "cable" | "grid" | "electric" | "magnet" | "spring" | "precision" | "green" | "architecture" | "metal" | "living";
+  heroImage: string;
+  heroImageAlt: string;
+  heroCaption: string;
+  heroTags: string[];
+  inquiryTopics: string[];
+  logo?: BrandLogo;
   nav: NavItem[];
   facts: FactRow[];
-  sources: SourceMeta[];
   contacts?: ContactPoint[];
-  verificationNote?: string;
 };

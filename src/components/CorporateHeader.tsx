@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { CorporateData } from "@/data/companies/types";
 import { navigationLabel } from "@/lib/navigation";
@@ -60,7 +61,7 @@ export function CorporateHeader({ company, currentPath }: { company: CorporateDa
   return (
     <header ref={headerRef} className="corporate-header" data-menu-open={open}>
       <Link className="corporate-brand" href={`/renewal/${company.slug}`} onClick={() => setOpen(false)}>
-        <span className="corporate-brand__name">{company.name}</span>
+        {company.logo ? <Image className="corporate-brand__logo" src={company.logo.src} alt={company.logo.alt} width={company.logo.width} height={company.logo.height} priority /> : <span className="corporate-brand__name">{company.name}</span>}
       </Link>
 
       <nav className="desktop-nav" aria-label={`${company.name} グローバルナビゲーション`}>

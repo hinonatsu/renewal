@@ -19,6 +19,11 @@ export const nihonDenji: CorporateData = {
   accent: "#3d56b2",
   dark: "#141a2d",
   motif: "magnet",
+  heroImage: "/images/nihon-denji/hero-illustration.webp",
+  heroImageAlt: "複数形状のDCソレノイドを整然と配置した技術イラスト",
+  heroCaption: "用途と仕様に合わせて検討できるDCソレノイドの製品群。",
+  heroTags: ["DC SOLENOID", "SERIES", "STROKE", "FORCE"],
+  inquiryTopics: ["製品選定", "型式・仕様", "カスタム設計", "その他"],
   nav: [
     { label: "HOME", href: "/renewal/nihon-denji" },
     { label: "PRODUCTS", href: "/renewal/nihon-denji/products" },
@@ -34,10 +39,4 @@ export const nihonDenji: CorporateData = {
     { label: "資本金", value: "4,000万円" },
     { label: "従業員数", value: "40名" },
   ],
-  sources: [
-    { sourceUrl: "https://www.nihondenji.co.jp/", sourcePage: "公式トップ", retrievedAt: "2026-08-17" },
-    { sourceUrl: "https://www.nihondenji.co.jp/product.htm", sourcePage: "製品案内", retrievedAt: "2026-08-16" },
-    { sourceUrl: "https://www.nihondenji.co.jp/company.htm", sourcePage: "会社概要", retrievedAt: "2026-08-16" },
-  ],
-  verificationNote: "代表者、従業員数など時点で変わる会社情報と、製品の在庫・価格・納期は、正式公開前に企業確認が必要です。",
 };

@@ -10,7 +10,7 @@ export const kit: CorporateData = {
   email: "sales@kit-inc.com",
   heroEyebrow: "CONNECTING TECHNOLOGY",
   heroCopy: "ワイヤーハーネス\n加工・組立・検査に\n対応",
-  description: "電線の切断・被覆処理から端子圧着、はんだ、導通・絶縁耐圧試験まで、公開情報で確認できる工程をまとめました。",
+  description: "電線の切断・被覆処理から端子圧着、はんだ、導通・絶縁耐圧試験まで、ハーネス加工の工程を一貫して支えます。",
   heroActions: [
     { label: "加工・検査設備を見る", href: "/renewal/kit/technology" },
     { label: "対応端子を確認する", href: "/renewal/kit/capability", secondary: true },
@@ -19,6 +19,12 @@ export const kit: CorporateData = {
   accent: "#d84b2f",
   dark: "#172027",
   motif: "cable",
+  heroImage: "/images/kit/hero-illustration.webp",
+  heroImageAlt: "コネクタと圧着端子を備えたワイヤーハーネスの技術イラスト",
+  heroCaption: "端子加工から検査まで、ワイヤーハーネスづくりの全体像。",
+  heroTags: ["WIRE", "TERMINAL", "CRIMP", "TEST"],
+  inquiryTopics: ["ハーネス加工", "端子・コネクタ", "試作・見積", "その他"],
+  logo: { src: "/images/kit/logo.png", width: 320, height: 83, alt: "株式会社キット" },
   nav: [
     { label: "HOME", href: "/renewal/kit" },
     { label: "TECHNOLOGY", displayLabel: "加工・検査", href: "/renewal/kit/technology" },
@@ -32,10 +38,4 @@ export const kit: CorporateData = {
     { label: "創立", value: "1986年5月16日" },
     { label: "事業", value: "ワイヤーハーネス加工・組立" },
   ],
-  sources: [
-    { sourceUrl: "https://www.kit-inc.com/", sourcePage: "公式サイト", retrievedAt: "2026-08-16" },
-    { sourceUrl: "https://www.kit-inc.com/kaisya.shtml", sourcePage: "沿革・設備", retrievedAt: "2026-08-16" },
-    { sourceUrl: "https://www.kit-inc.com/apli.html", sourcePage: "圧着端子設備一覧", retrievedAt: "2026-08-16" },
-  ],
-  verificationNote: "代表者、資本金、従業員数、電話番号、認証、加工範囲は、正式公開前に企業確認が必要です。設備・端子情報は2025年1月1日時点の公開情報です。",
 };

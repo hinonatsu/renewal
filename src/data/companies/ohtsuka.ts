@@ -20,6 +20,11 @@ export const ohtsuka: CorporateData = {
   accent: "#18827d",
   dark: "#132525",
   motif: "precision",
+  heroImage: "/images/ohtsuka/hero-illustration.png",
+  heroImageAlt: "構想スケッチ、精密部品、研究装置を描いた技術イラスト",
+  heroCaption: "構想を設計へ、設計を精密部品と装置へ。",
+  heroTags: ["CONCEPT", "DESIGN", "MACHINING", "ASSEMBLY"],
+  inquiryTopics: ["実験装置・治具", "精密加工", "真空・MOフランジ", "図面・見積"],
   nav: [
     { label: "HOME", href: "/renewal/ohtsuka" },
     { label: "CAPABILITY", displayLabel: "設計・製作", href: "/renewal/ohtsuka/capability" },
@@ -35,10 +40,4 @@ export const ohtsuka: CorporateData = {
     { label: "資本金", value: "1,000万円" },
     { label: "業務内容", value: "実験装置の設計・製造、試作品の開発、治具製作、部品加工" },
   ],
-  sources: [
-    { sourceUrl: "https://www.mo-ohtsuka.co.jp/", sourcePage: "公式トップ", retrievedAt: "2026-08-17" },
-    { sourceUrl: "https://www.mo-ohtsuka.co.jp/company.html", sourcePage: "会社概要・設備", retrievedAt: "2026-08-16" },
-    { sourceUrl: "https://www.mo-ohtsuka.co.jp/products.html", sourcePage: "製品・加工事例", retrievedAt: "2026-08-16" },
-  ],
-  verificationNote: "設立年は公式ページ内に表記の不整合があるため掲載していません。設備の現有状況、加工範囲、納期は正式公開前に企業確認が必要です。",
 };
