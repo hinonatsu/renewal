@@ -244,7 +244,10 @@ function CorporateFooter({ company }: { company: CorporateData }) {
         <Link href={`/renewal/${company.slug}/policy`}>プライバシーポリシー</Link>
       </nav>
       <div className="corporate-footer__bottom">
-        <span>{company.location}</span>
+        <div>
+          <span>{company.location}</span>
+          <Link href="/">制作サービスのメインページへ戻る</Link>
+        </div>
         <small>© {new Date().getFullYear()} {company.name}</small>
       </div>
     </footer>
