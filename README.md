@@ -1,6 +1,6 @@
 # B2B Corporate Renewal Sites
 
-Web制作サービスの親サイトと、公式サイトを確認できた5社の企業サイト・リニューアル提案を1つのNext.jsプロジェクトで管理します。元サイトの文言と事実を保ち、UX・UIの改善による見やすさの変化を示すためのデモです。提案ページはすべて非公式であることを明示し、`noindex,nofollow` と `robots.txt` の両方で検索対象外にしています。公開sitemapには親サイトだけを含めます。
+Web制作サービスの親サイトと、公式サイトを確認できた5社の企業サイト・リニューアル提案を1つのNext.jsプロジェクトで管理します。元サイトの文言と事実を保ち、UX・UIの改善による見やすさの変化を示すためのデモです。全ページを `noindex,nofollow`、`X-Robots-Tag`、`robots.txt` の3層で検索対象外にし、sitemapは公開しません。
 
 ## セットアップ
 
@@ -21,7 +21,7 @@ npm run build
 1. このリポジトリをVercelへImportします。
 2. Framework PresetはNext.js、Build Commandは`npm run build`を使用します。
 3. 本番URLを環境変数`NEXT_PUBLIC_SITE_URL`へ設定します。
-4. デプロイ後に`/robots.txt`と各`/renewal/**`のrobots metadataを確認します。
+4. デプロイ後に`/robots.txt`、各ページのrobots metadata、`X-Robots-Tag`レスポンスヘッダーを確認します。
 
 ## ディレクトリ
 

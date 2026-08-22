@@ -43,12 +43,11 @@ export async function generateMetadata({ params }: { params: RouteParams }): Pro
   const title = `${record.name}${suffix}`;
   const description = record.description;
   const canonical = `/renewal/${record.slug}${sectionName ? `/${sectionName}` : ""}`;
-  const privatePreview = process.env.NEXT_PUBLIC_PRIVATE_PROPOSAL !== "false";
   return {
     title,
     description,
     alternates: { canonical },
-    robots: privatePreview ? { index: false, follow: false, googleBot: { index: false, follow: false } } : { index: true, follow: true },
+    robots: { index: false, follow: false, googleBot: { index: false, follow: false, noimageindex: true } },
     openGraph: { title, description, siteName: record.name, type: "website", url: canonical, images: [{ url: record.heroImage, alt: record.heroImageAlt }] },
     twitter: { card: "summary_large_image", title, description, images: [record.heroImage] },
   };
