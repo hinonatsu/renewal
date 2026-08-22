@@ -11,6 +11,10 @@ export function CorporateShell({ company, currentPath, children }: { company: Co
   return (
     <div className={`corporate-site corporate-site--${company.motif}`} style={theme}>
       <a className="skip-link" href="#main-content">本文へ移動</a>
+      <aside className="demo-banner" aria-label="このサイトについて">
+        <span className="demo-banner__label">DEMO SITE</span>
+        <p><strong>本サイトはデモサイトです。</strong>各企業の公式サイトではありません。</p>
+      </aside>
       <CorporateHeader company={company} currentPath={currentPath} />
       <main id="main-content">{children}</main>
       <CorporateFooter company={company} />
