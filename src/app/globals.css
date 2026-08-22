@@ -280,6 +280,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .studio-home__copy > p:first-child { margin: 0 0 30px; color: #92b5b8; font-family: var(--font-en); font-size: 11px; letter-spacing: .2em; }
 .studio-home h1 { max-width: 860px; margin: 0; font-size: clamp(48px, 6.5vw, 100px); font-weight: 480; line-height: 1.2; letter-spacing: .055em; }
 .studio-home__copy > p:last-of-type { max-width: 520px; margin: 50px 0 0; color: rgb(255 255 255 / 66%); font-size: 15px; line-height: 2; letter-spacing: .07em; }
+.studio-home__operator { display: grid; gap: 10px; max-width: 520px; margin-top: 34px; padding: 3px 0 3px 18px; border-left: 1px solid rgb(146 181 184 / 58%); }
+.studio-home__operator span { color: #92b5b8; font-family: var(--font-en); font-size: 9px; letter-spacing: .18em; }
+.studio-home__operator p { margin: 0; color: rgb(255 255 255 / 78%); font-size: 12px; line-height: 1.8; letter-spacing: .07em; }
 .studio-home__link { display: inline-flex; width: fit-content; align-items: center; gap: 34px; margin-top: 42px; padding: 17px 20px; border: 1px solid rgb(255 255 255 / 28%); color: #fff; font-size: 13px; letter-spacing: .08em; transition: background .25s ease, color .25s ease; }
 .studio-home__link:hover { color: #10161a; background: #f2f0ea; }
 .studio-home__services { display: grid; align-content: end; padding: 5vw; border-left: 1px solid rgb(255 255 255 / 13%); background: linear-gradient(150deg, rgb(115 159 162 / 20%), transparent 52%); }
@@ -404,6 +407,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .studio-home__copy { min-height: 70svh; padding: 100px 24px 80px; }
   .studio-home h1 { font-size: 39px; line-height: 1.35; letter-spacing: .03em; }
   .studio-home__copy > p:last-of-type { margin-top: 36px; font-size: 13px; }
+  .studio-home__operator { margin-top: 28px; }
+  .studio-home__operator p { font-size: 11px; }
   .studio-home__link { margin-top: 32px; }
   .studio-home__services { padding: 70px 24px; border-top: 1px solid rgb(255 255 255 / 13%); border-left: 0; }
   .renewal-index { padding-bottom: 64px; }
