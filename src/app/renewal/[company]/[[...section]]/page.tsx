@@ -20,28 +20,18 @@ import {
 import type { CorporateData } from "@/data/companies/types";
 import { kit } from "@/data/companies/kit";
 import { kuraEnterprise } from "@/data/companies/kuraEnterprise";
-import { mitsuwaDenki } from "@/data/companies/mitsuwaDenki";
 import { nihonDenji } from "@/data/companies/nihonDenji";
-import { hanedaSpring } from "@/data/companies/hanedaSpring";
 import { ohtsuka } from "@/data/companies/ohtsuka";
 import { jouryoku } from "@/data/companies/jouryoku";
-import { artKensetsu } from "@/data/companies/artKensetsu";
-import { okanoKeikogyo } from "@/data/companies/okanoKeikogyo";
-import { suzukiLiving } from "@/data/companies/suzukiLiving";
 
 type RouteParams = Promise<{ company: string; section?: string[] }>;
 
 const records: Record<string, CorporateData> = {
   kit,
   "kura-enterprise": kuraEnterprise,
-  "mitsuwa-denki": mitsuwaDenki,
   "nihon-denji": nihonDenji,
-  "haneda-spring": hanedaSpring,
   ohtsuka,
   jouryoku,
-  "art-kensetsu": artKensetsu,
-  "okano-keikogyo": okanoKeikogyo,
-  "suzuki-living": suzukiLiving,
 };
 
 export async function generateMetadata({ params }: { params: RouteParams }): Promise<Metadata> {
@@ -90,14 +80,9 @@ function renderHome(company: CorporateData) {
   switch (company.slug) {
     case "kit": return <KitHome />;
     case "kura-enterprise": return <KuraHome />;
-    case "mitsuwa-denki": return <MitsuwaHome />;
     case "nihon-denji": return <NihonDenjiHome />;
-    case "haneda-spring": return <HanedaHome />;
     case "ohtsuka": return <OhtsukaHome />;
     case "jouryoku": return <JouryokuHome />;
-    case "art-kensetsu": return <ArtHome />;
-    case "okano-keikogyo": return <OkanoHome />;
-    case "suzuki-living": return <SuzukiHome />;
     default: notFound();
   }
 }
@@ -133,9 +118,9 @@ function KitHome() {
 function KuraHome() {
   return <>
     <CorporateHero company={kuraEnterprise} variant="architectural" />
-    <IntroSection en="THREE BUSINESS FIELDS" title="三つの相談領域" aside={<IndustryVisual motif="grid" label="KURA ENTERPRISE" note="JOSO / IBARAKI" />}>
-      <p>1970年に現在地で創業し、建築・土木、不動産、給排水・電気設備の事業を展開しています。</p>
-      <p>工事内容と不動産相談を分け、目的に合う窓口へ直接進める構成です。</p>
+    <IntroSection en="BUSINESS" title="総合建設・不動産・電気工事" aside={<IndustryVisual motif="grid" label="KURA ENTERPRISE" note="JOSO / IBARAKI" />}>
+      <p>昭和45年に旧水海道市の現在地で創業しました。</p>
+      <p>修理、リフォーム、増改築、建設、土木工事、電気工事を承ります。水海道、守谷及びその周辺での賃貸物件探しはお任せください。</p>
     </IntroSection>
     <section className="section section--business">
       <SectionHeading en="BUSINESS" jp="相談内容から選ぶ" index="02" />
@@ -153,32 +138,11 @@ function KuraHome() {
   </>;
 }
 
-function MitsuwaHome() {
-  return <>
-    <CorporateHero company={mitsuwaDenki} variant="quiet" />
-    <IntroSection title="現場調査から施工まで" aside={<div className="electric-index"><span>01 調査</span><span>02 設計・見積</span><span>03 施工</span></div>}>
-      <p>常総市大輪町を拠点に、屋内外の電気設備を設計・施工しています。</p>
-      <p>打ち合わせ、現場調査、図面・見積、配管・配線、器具取付、埋設配管まで一連の工程に対応します。</p>
-    </IntroSection>
-    <section className="section section--business"><SectionHeading en="SERVICE" jp="電気設備の設計・施工" index="02" />
-      <BusinessGrid items={[
-        { title: "打ち合わせ・現場調査", body: "現場と要件を確認し、設計・見積に必要な条件を整理します。", href: "/renewal/mitsuwa-denki/service" },
-        { title: "設計・見積", body: "現場調査の内容をもとに図面と見積を作成します。", href: "/renewal/mitsuwa-denki/service" },
-        { title: "配管・配線・器具取付", body: "屋内外の配管・配線と、照明・コンセント・スイッチなどの取付に対応します。", href: "/renewal/mitsuwa-denki/service" },
-        { title: "埋設配管", body: "屋外設備に関わる埋設配管にも対応します。", href: "/renewal/mitsuwa-denki/service" },
-      ]} />
-    </section>
-    <FeatureBand en="ENGINEERING" title="工事内容を確認して相談へ" body="工事種別と現場所在地を整理しておくと、代表窓口へ相談しやすくなります。" dark action={{ href: "/renewal/mitsuwa-denki/service", label: "対応工程を見る" }}><IndustryVisual motif="electric" label="ELECTRICAL ROUTE" /></FeatureBand>
-    <CompanyLead company={mitsuwaDenki} />
-    <ContactBlock company={mitsuwaDenki} />
-  </>;
-}
-
 function NihonDenjiHome() {
   return <>
     <CorporateHero company={nihonDenji} variant="product" />
-    <IntroSection title="シリーズと仕様から選ぶ" aside={<div className="product-code"><b>NSC</b><b>NSN</b><b>NS</b><b>NSO</b></div>}>
-      <p>DCソレノイド、エレクトロマグネットと関連する応用製品を取り扱っています。</p>
+    <IntroSection title="DCソレノイド・エレクトロマグネット" aside={<div className="product-code"><b>NSC</b><b>NSN</b><b>NS</b><b>NSO</b></div>}>
+      <p>DCソレノイド、エレクトロマグネット、及びソレノイドを主とする応用製品を取り扱っています。</p>
       <p>シリーズごとの型式と外形寸法を確認し、電圧、ストローク、吸引力などの条件から仕様検討へ進めます。</p>
     </IntroSection>
     <section className="section section--business"><SectionHeading en="PRODUCTS" jp="目的の型式へ、すぐに。" index="02" />
@@ -195,32 +159,12 @@ function NihonDenjiHome() {
   </>;
 }
 
-function HanedaHome() {
-  return <>
-    <CorporateHero company={hanedaSpring} variant="minimal" />
-    <IntroSection title="精密ばねのものづくり" aside={<IndustryVisual motif="spring" label="PRECISION SPRINGS" />}>
-      <p>株式会社羽田発条製作所は、茨城県つくば市上横場に所在する精密ばねメーカーです。</p>
-      <p>用途、形状、材料、数量、希望時期を整理していただくと、製品相談がスムーズです。</p>
-    </IntroSection>
-    <section className="section section--business"><SectionHeading en="INQUIRY GUIDE" jp="ご相談時にお伝えいただきたいこと" index="02" />
-      <BusinessGrid items={[
-        { title: "用途", body: "ばねを使用する機器や役割をお知らせください。" },
-        { title: "形状・材料", body: "図面や参考形状、希望材料があればお伝えください。" },
-        { title: "数量", body: "試作・量産を含め、必要数量をご相談ください。" },
-        { title: "希望時期", body: "検討中のスケジュールをお知らせください。" },
-      ]} />
-    </section>
-    <CompanyLead company={hanedaSpring} copy="つくば市上横場を拠点に、精密ばねを製造しています。" />
-    <ContactBlock company={hanedaSpring} />
-  </>;
-}
-
 function OhtsukaHome() {
   return <>
     <CorporateHero company={ohtsuka} variant="technical" />
-    <IntroSection title="構想段階から、装置の完成まで" aside={<div className="process-ring"><span>DESIGN</span><span>MACHINING</span><span>ASSEMBLY</span></div>}>
-      <p>構想スケッチ（ポンチ絵）から打ち合わせを重ね、製図、部品調達、加工、組立まで自社工場で進めます。</p>
-      <p>研究機器、加速器関連品、真空装置・フランジ、治具、精密加工部品を扱い、部品1個からの加工にも対応しています。</p>
+    <IntroSection title="実験装置や治具の設計から製造まで" aside={<div className="process-ring"><span>DESIGN</span><span>MACHINING</span><span>ASSEMBLY</span></div>}>
+      <p>お客様と打ち合わせを重ねながら、最適な製品を作り上げます。自社工場内で製図から組み立てまで一貫して行っています。</p>
+      <p>真空フランジ、MOフランジ、加速器関連品、医療機器部品等、多種に渡る製造実績があります。部品1つから製作致します。</p>
     </IntroSection>
     <section className="section section--business"><SectionHeading en="CAPABILITY" jp="研究開発を支える4つの領域" index="02" />
       <BusinessGrid items={[
@@ -263,65 +207,6 @@ function JouryokuHome() {
     ]} /></section>
     <CompanyLead company={jouryoku} />
     <ContactBlock company={jouryoku} />
-  </>;
-}
-
-function ArtHome() {
-  return <>
-    <CorporateHero company={artKensetsu} variant="minimal" />
-    <IntroSection title="地域に根ざした建設会社" aside={<div className="verified-facts"><span>常総市</span><span>建設業</span><span>電話・FAX</span><span>メール</span></div>}>
-      <p>有限会社アート建設は、茨城県常総市豊岡町に所在する建設会社です。</p>
-      <p>工事内容や現場の場所、希望時期をお聞きし、建設に関するご相談を承ります。</p>
-    </IntroSection>
-    <section className="section section--business"><SectionHeading en="CONSULTATION" jp="ご相談の前に" index="02" />
-      <BusinessGrid items={[
-        { title: "工事内容", body: "ご希望の工事やお困りごとをお知らせください。" },
-        { title: "現場所在地", body: "建物・現場の場所をお知らせください。" },
-        { title: "写真・資料", body: "現況写真や図面があれば相談時にご用意ください。" },
-        { title: "希望時期", body: "検討中のスケジュールをお知らせください。" },
-      ]} />
-    </section>
-    <CompanyLead company={artKensetsu} copy="常総市豊岡町を拠点とする建設会社です。" />
-    <ContactBlock company={artKensetsu} />
-  </>;
-}
-
-function OkanoHome() {
-  return <>
-    <CorporateHero company={okanoKeikogyo} variant="industrial" />
-    <IntroSection title="工程で見る金属加工" aside={<div className="process-list"><b>01 CUT</b><b>02 BEND</b><b>03 DRILL</b><b>04 WELD</b></div>}>
-      <p>有限会社岡野軽工業は、溶接と金属加工を行う常総市の製造会社です。</p>
-      <p>切断、プレス・曲げ、穴あけ・タッピング、溶接、仕上と、アルミ・鉄・ステンレスの溶接加工に取り組んでいます。</p>
-    </IntroSection>
-    <section className="section section--business"><SectionHeading en="PROCESS" jp="加工工程" index="02" />
-      <BusinessGrid items={[
-        { title: "切断", body: "材料を次工程の形状に合わせて切断します。", href: "/renewal/okano-keikogyo/process" },
-        { title: "プレス・曲げ", body: "パワープレスとベンダーを用いて成形します。", href: "/renewal/okano-keikogyo/equipment" },
-        { title: "穴あけ・タッピング", body: "穴あけとねじ立て加工に対応します。", href: "/renewal/okano-keikogyo/process" },
-        { title: "溶接・仕上", body: "一般溶接、スポット溶接、仕上を行います。", href: "/renewal/okano-keikogyo/process" },
-      ]} />
-    </section>
-    <FeatureBand en="EQUIPMENT" title="工程を支える加工設備" body="ボール盤、タッピングセンター、切断機械、パワープレス、スポット溶接機、ベンダーをご案内します。" dark action={{ href: "/renewal/okano-keikogyo/equipment", label: "設備情報を見る" }}><IndustryVisual motif="metal" label="METAL FORM" /></FeatureBand>
-    <CompanyLead company={okanoKeikogyo} />
-    <ContactBlock company={okanoKeikogyo} />
-  </>;
-}
-
-function SuzukiHome() {
-  return <>
-    <CorporateHero company={suzukiLiving} variant="living" />
-    <IntroSection title="相談内容ごとに入口を分ける" aside={<IndustryVisual motif="living" label="TWO SERVICE DESKS" />}>
-      <p>株式会社スズキリヴィングは、常総市水海道淵頭町で不動産仲介と畳工事を行っています。</p>
-      <p>不動産と畳工事を別々の入口に分け、相談内容に合う窓口へご案内します。</p>
-    </IntroSection>
-    <section className="section section--business"><SectionHeading en="SERVICE" jp="住まいの相談窓口" index="02" />
-      <BusinessGrid items={[
-        { en: "PROPERTY", title: "不動産のご相談", body: "物件種別、希望地域、予算、利用時期を添えてご相談ください。", href: "/renewal/suzuki-living/service#property", id: "property" },
-        { en: "TATAMI", title: "畳工事のご相談", body: "施工場所、畳の枚数、表替え・新調などのご希望をお知らせください。", href: "/renewal/suzuki-living/service#tatami", id: "tatami" },
-      ]} />
-    </section>
-    <CompanyLead company={suzukiLiving} />
-    <ContactBlock company={suzukiLiving} />
   </>;
 }
 
@@ -388,20 +273,11 @@ function detailContent(slug: string, section: string): DetailContent | null {
     "kura-enterprise/real-estate": { en: "REAL ESTATE", title: "不動産", intro: "水海道・守谷とその周辺で、不動産の相談を受け付けています。", heading: "取扱い領域", items: [
       { title: "アパート・貸家", body: "住居用賃貸の相談を受け付けています。" }, { title: "貸店舗・貸事務所", body: "事業用賃貸の相談を受け付けています。" }, { title: "駐車場", body: "駐車場の相談を受け付けています。" },
     ], note: { title: "現在の物件情報", body: "募集状況・価格・条件は不動産部の窓口でご案内します。" }},
-    "mitsuwa-denki/service": { en: "SERVICE", title: "電気設備設計・施工", intro: "打ち合わせ・現場調査から施工までの対応工程をご案内します。", heading: "設計から施工へ", items: [
-      { title: "打合せ・現場調査", body: "現場と要件を確認します。" }, { title: "設計・見積", body: "図面に基づく設計と見積を行います。" }, { title: "配管・配線", body: "屋内外の電気設備配管・配線を行います。" }, { title: "器具取付・埋設", body: "照明・コンセント・スイッチ等の取付や埋設配管を扱います。" },
-    ]},
     "nihon-denji/products": { en: "PRODUCTS", title: "製品案内", intro: "DCソレノイドをシリーズ別に整理し、型式と外形寸法から選べます。", heading: "製品シリーズ", items: [
       { title: "NSC", body: "NSC-2-6（W20×D16×H22）とNSC-3-6（W20×D16×H25）を展開しています。" }, { title: "NSN", body: "NSN-1-6、2-6、3-6、4-6、4-7、8-8を展開しています。" }, { title: "NS", body: "NS-1-6からNS-16-12まで、複数の型式を展開しています。" }, { title: "NSO", body: "オープンタイプNSO-1-6をご案内します。" },
     ], note: { title: "仕様条件から製品を選定", body: "寸法、コイル定格、吸引力特性、ストロークなどの条件を添えてご相談ください。" }},
     "nihon-denji/technology": { en: "TECHNOLOGY", title: "設計・製造体制", intro: "要求仕様を受け取り、製品へつなぐための確認項目。", heading: "仕様検討の主な項目", items: [
       { title: "電気仕様", body: "定格電圧、電流、使用定格、通電率、コイル抵抗。" }, { title: "動作仕様", body: "吸引力、ストローク、残留磁気、寿命。" }, { title: "絶縁・温度", body: "絶縁階級と温度上昇。" }, { title: "接続", body: "リード線、線色、長さ、コネクタ。" },
-    ]},
-    "haneda-spring/products": { en: "PRODUCTS", title: "精密ばね", intro: "精密ばねのご相談に必要な条件をご案内します。", heading: "製品相談の主な項目", items: [
-      { title: "用途", body: "使用する機器や、ばねに求める役割をお知らせください。" },
-      { title: "形状・寸法", body: "図面、参考品、希望形状や寸法があればご用意ください。" },
-      { title: "材料・数量", body: "希望材料と、試作・量産を含む必要数量をお知らせください。" },
-      { title: "希望時期", body: "試作や納品を希望する時期をご相談ください。" },
     ]},
     "ohtsuka/capability": { en: "CAPABILITY", title: "設計・製作体制", intro: "研究の構想を、設計・加工・組立まで一貫して支えます。", heading: "対応プロセス", items: [
       { title: "打ち合わせ", body: "イメージやポンチ絵から要件を整理します。" }, { title: "設計", body: "実験装置・治具・試作機を設計します。" }, { title: "加工", body: "金属・樹脂の精密加工、部品1個からの製作に対応します。" }, { title: "組立", body: "自社工場内で製図から組立まで行います。" },
@@ -420,15 +296,6 @@ function detailContent(slug: string, section: string): DetailContent | null {
     ]},
     "jouryoku/maintenance": { en: "MAINTENANCE", title: "緑地保全・環境メンテナンス", intro: "緑地を維持し、施設環境を整える仕事です。", heading: "主なサービス", items: [
       { title: "緑地帯維持管理", body: "民間工場の緑地帯維持管理事例を公開しています。" }, { title: "樹木管理", body: "県立高校の剪定、伐採・伐根・新植事例を公開しています。" }, { title: "毛虫駆除", body: "機械準備から薬剤散布までの作業例を公開しています。" }, { title: "外壁洗浄", body: "洗浄前後の作業事例を公開しています。" },
-    ]},
-    "okano-keikogyo/process": { en: "PROCESS", title: "加工工程", intro: "公開されている金属加工の工程です。", heading: "切断から仕上まで", items: [
-      { title: "切断", body: "一般切断加工。" }, { title: "プレス・曲げ", body: "プレス加工とベンダーによる曲げ。" }, { title: "穴あけ・タッピング", body: "ドリリングとねじ立て加工。" }, { title: "溶接・仕上", body: "一般溶接、スポット溶接、仕上。" },
-    ]},
-    "okano-keikogyo/equipment": { en: "EQUIPMENT", title: "設備", intro: "切断、成形、穴あけ、溶接を支える設備をご案内します。", heading: "主な加工設備", items: [
-      { title: "ボール盤", body: "穴あけ加工に使用します。" }, { title: "タッピングセンター", body: "穴あけ・ねじ立て加工に使用します。" }, { title: "切断機械・プレス", body: "材料の切断とプレス成形に使用します。" }, { title: "溶接・ベンダー", body: "スポット溶接と曲げ加工に使用します。" },
-    ]},
-    "suzuki-living/service": { en: "SERVICE", title: "相談内容", intro: "不動産仲介と畳工事で、相談時に伝える内容を分けて整理しています。", heading: "二つの相談窓口", items: [
-      { id: "property", title: "不動産仲介", body: "希望する物件種別、地域、予算、入居・利用時期を整理してご相談ください。" }, { id: "tatami", title: "畳工事", body: "施工場所、畳の枚数、表替え・新調などの希望、希望時期を整理してご相談ください。" },
     ]},
   };
   return pages[key] ?? null;

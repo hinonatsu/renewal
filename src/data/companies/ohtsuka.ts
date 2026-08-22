@@ -9,9 +9,9 @@ export const ohtsuka: CorporateData = {
   postal: "300-3253",
   phone: "029-864-0156",
   fax: "029-864-2616",
-  heroEyebrow: "FROM SKETCH TO PRODUCT",
-  heroCopy: "図面がなくても。\nポンチ絵から製品へ。\n設計から製作まで。",
-  description: "構想段階のスケッチから設計、部品調達、精密加工、組立まで。研究開発向けの装置づくりを一貫して支えます。",
+  heroEyebrow: "DESIGN / MANUFACTURING / MACHINING",
+  heroCopy: "「こんなものを作りたい」\nというあなたのものづくりを\nサポートします。",
+  description: "研究機器および精密機械の設計・製作、部品加工なら茨城県つくば市の株式会社オオツカにお任せください。",
   heroActions: [
     { label: "製品・加工事例を見る", href: "/renewal/ohtsuka/products" },
     { label: "設計・製作体制を見る", href: "/renewal/ohtsuka/capability", secondary: true },

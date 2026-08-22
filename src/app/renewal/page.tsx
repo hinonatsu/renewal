@@ -17,8 +17,8 @@ export default function RenewalIndex() {
       </header>
       <section className="renewal-index__intro">
         <p>WEBSITE CASE STUDIES</p>
-        <h1>10社の事業を、<br />それぞれの言葉と設計で。</h1>
-        <p>製造、建設、不動産、造園など、それぞれの事業内容と顧客の検討行動に合わせて情報を設計しています。</p>
+        <h1>元の言葉はそのままに、<br />情報の見え方を新しく。</h1>
+        <p>公式サイトを確認できた5社を対象に、掲載内容を変えず、情報設計とUIの改善で読みやすさを高めたリニューアル提案です。</p>
       </section>
       <ol className="renewal-index__list">
         {companies.map((company, index) => (

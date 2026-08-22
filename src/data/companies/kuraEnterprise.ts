@@ -11,7 +11,7 @@ export const kuraEnterprise: CorporateData = {
   fax: "0297-22-1476",
   heroEyebrow: "FROM ROOMS TO PUBLIC WORKS",
   heroCopy: "お部屋探しから\nリフォーム、\n公共工事まで。",
-  description: "建築・土木、給排水・電気設備、不動産まで。公式サイトが掲げる幅広い相談領域を、目的に合う窓口から選べます。",
+  description: "総合建設・不動産・電気工事。修理、リフォーム、増改築、建設、土木工事、電気工事まで承ります。",
   heroActions: [
     { label: "建設・設備工事を見る", href: "/renewal/kura-enterprise/business" },
     { label: "不動産の相談内容を見る", href: "/renewal/kura-enterprise/real-estate", secondary: true },

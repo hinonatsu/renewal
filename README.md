@@ -1,6 +1,6 @@
 # B2B Corporate Renewal Sites
 
-Web制作サービスの親サイトと、10社の企業サイト・リニューアル提案を1つのNext.jsプロジェクトで管理します。提案ページはすべて非公式であることを明示し、`noindex,nofollow` と `robots.txt` の両方で検索対象外にしています。公開sitemapには親サイトだけを含めます。
+Web制作サービスの親サイトと、公式サイトを確認できた5社の企業サイト・リニューアル提案を1つのNext.jsプロジェクトで管理します。元サイトの文言と事実を保ち、UX・UIの改善による見やすさの変化を示すためのデモです。提案ページはすべて非公式であることを明示し、`noindex,nofollow` と `robots.txt` の両方で検索対象外にしています。公開sitemapには親サイトだけを含めます。
 
 ## セットアップ
 
@@ -27,7 +27,7 @@ npm run build
 
 ```text
 src/app/                       App Router、親サイト、robots、sitemap
-src/app/renewal/               10社の提案一覧
+src/app/renewal/               公式サイトを確認できた5社の提案一覧
 src/app/renewal/[company]/     企業別HOME・サブページ
 src/components/                共通の低レベルUI
 src/data/companies/            企業別の検証済み事実と出典metadata
@@ -39,16 +39,21 @@ DESIGN_SYSTEM.md               デザイン原則とトークン
 
 - `/renewal/kit/` — technology / capability / company / contact
 - `/renewal/kura-enterprise/` — business / real-estate / company / contact
-- `/renewal/mitsuwa-denki/` — service / company / contact
 - `/renewal/nihon-denji/` — products / technology / company / contact
-- `/renewal/haneda-spring/` — products / company / contact
 - `/renewal/ohtsuka/` — capability / products / equipment / company / contact
 - `/renewal/jouryoku/` — business / works / maintenance / company / contact
-- `/renewal/art-kensetsu/` — service / company / contact
-- `/renewal/okano-keikogyo/` — process / equipment / company / contact
-- `/renewal/suzuki-living/` — service / company / contact
 
-`/renewal`に10社の提案一覧を置いています。一覧と各企業ページは検索対象外ですが、親サイトから内容を確認できます。
+`/renewal`に5社の提案一覧を置いています。一覧と各企業ページは検索対象外ですが、親サイトから内容を確認できます。
+
+## 開発を一時停止している企業
+
+次の5社は独立した公式サイトを確認できないため、一覧と企業別ルートから外しています。調査記録と実装ファイルは、公式サイトの復旧・開設時に再確認できるよう保持しています。
+
+- 有限会社アート建設 — 公式候補URLがDNS停止
+- 株式会社羽田発条製作所 — 公式候補URLの実コンテンツを取得できない
+- 満和電気工業株式会社 — 第三者掲載のみ
+- 有限会社岡野軽工業 — 企業データベース等の第三者掲載のみ
+- 株式会社スズキリヴィング — 第三者掲載のみ
 
 ## 新しい企業を追加する方法
 

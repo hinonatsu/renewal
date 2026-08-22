@@ -8,9 +8,9 @@ export const nihonDenji: CorporateData = {
   location: "茨城県常総市中妻町2750番地",
   phone: "0297-22-7771",
   fax: "0297-22-7761",
-  heroEyebrow: "DESIGN / MANUFACTURE / SALES",
-  heroCopy: "設計・製造・販売を\n一貫体制で。\n高品質な製品を。",
-  description: "DCソレノイドとエレクトロマグネットを一貫体制で提供。シリーズ・型式と仕様検討項目から探せます。",
+  heroEyebrow: "DC SOLENOID / ELECTROMAGNET",
+  heroCopy: "DCソレノイド・\nエレクトロマグネットの\n設計から製造・販売まで",
+  description: "一貫した体制で高品質な製品をご提供いたします。",
   heroActions: [
     { label: "型式から製品を探す", href: "/renewal/nihon-denji/products" },
     { label: "設計・仕様項目を見る", href: "/renewal/nihon-denji/technology", secondary: true },

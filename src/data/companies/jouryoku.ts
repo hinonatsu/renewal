@@ -11,7 +11,7 @@ export const jouryoku: CorporateData = {
   email: "info@jouryoku.jp",
   heroEyebrow: "LANDSCAPE FOR PEOPLE & EARTH",
   heroCopy: "人と地球にやさしい\n修景づくり。",
-  description: "造園・土木工事と緑地管理を通して、人と自然が心地よく共存できる地域の景観を整えます。",
+  description: "造園工事、一般土木工事、産業廃棄物収集運搬業を行っています。",
   heroActions: [
     { label: "施工例を見る", href: "/renewal/jouryoku/works" },
     { label: "緑地管理を見る", href: "/renewal/jouryoku/maintenance", secondary: true },
