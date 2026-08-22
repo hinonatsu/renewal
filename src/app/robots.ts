@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", disallow: "/" }],
+    // Crawlers must be able to read the page-level noindex directives.
+    rules: [{ userAgent: "*", allow: "/" }],
   };
 }
